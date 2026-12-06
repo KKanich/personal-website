@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Test output
+test-results/
+playwright-report/
+reports/
+
+# Secrets never belong in this repository
+.env
+.env.*
+*.pem
+*.key
+ftp-credentials*
+
+# Local, personal tool settings
+.claude/settings.local.json
+
+# Submission files are built locally and sent by email
+deliverables/
+
+# OS and editor noise
+Thumbs.db
+.DS_Store
+~$*

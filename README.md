@@ -1,0 +1,35 @@
+# Rating Sonata
+
+A personal website in Kazakh, Russian and English, built for TSIS #01 of the Software Engineering
+course at KBTU. Its signature feature turns a competitive-programming rating history into a chart
+and a piano melody.
+
+The site is static: plain HTML, CSS and JavaScript with no runtime dependencies, hosted on InfinityFree.
+
+## Status
+
+Work in progress. This file is updated as each part lands.
+
+## Requirements
+
+- Node.js 20 or newer (development only; nothing runs on the server)
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the unit tests |
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `docs/` | Requirements, design, testing, security, AI workflow and launch records |
+| `AGENTS.md` | Rules and conventions for AI coding agents working in this repository |
+| `.agents/skills/` | Step-by-step procedures the agents follow (TDD, content, review, release) |
+
+## Working with AI agents
+
+`AGENTS.md` is the single instruction file for any agent (Codex, Claude Code, others). It sets the
+scope, the test-first workflow, the definition of done, and the guardrails on privacy, secrets and
+honesty. Checks that matter are enforced by tests, not by trusting the agent.

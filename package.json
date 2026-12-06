@@ -1,0 +1,13 @@
+{
+  "name": "rating-sonata",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Trilingual (kk/ru/en) static personal website for TSIS #01, Software Engineering, KBTU",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
