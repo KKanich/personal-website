@@ -175,7 +175,7 @@ What follows from it:
 | Consequence | How I handle it |
 |---|---|
 | Tools that are not real browsers cannot read the site (R-06) | Tests against the public address run in a real browser |
-| The host sets one cookie that my site neither sets nor reads | NFR-04 is tested on my own files. The privacy statement has to mention the host's cookie; this is an open point for checkpoint 2 |
+| The host sets one cookie that my site neither sets nor reads | NFR-04 is tested on my own files. The privacy statement on the Contact page names the host's cookie |
 | The check itself probably needs JavaScript, so AC-26 may only be demonstrable on the built files, not on the public address | Tested after the first upload and recorded as a hosting limitation |
 | Whether custom security headers from `.htaccess` are honoured is unknown | The policy is also declared inside each page; the headers are tested after the first upload |
 

@@ -10,26 +10,26 @@ Status per language: `–` not written, `draft` written and awaiting my review, 
 
 | ID | Content item | Page | Source | kk | ru | en |
 |---|---|---|---|---|---|---|
-| C-01 | Name and short introduction | Home | B1, B2, A3 | – | – | – |
-| C-02 | Navigation labels, buttons, language names | all | own wording | – | – | – |
-| C-03 | KBTU: school, major, year, expected graduation | Education | B2 | – | – | – |
-| C-04 | Previous schools | Education | B3 | – | – | – |
-| C-05 | Completed subjects with one line each | Education | B8 | – | – | – |
-| C-06 | ICPC results, seasons 2025–2026 and 2026–2027 | Achievements | B4 | – | – | – |
-| C-07 | Olympiad diploma, 2023–2024 | Achievements | B4 | – | – | – |
-| C-08 | WECODE 2026 result | Achievements | B4 | – | – | – |
-| C-09 | Problem author and tester, KBTU Open 2026 | Achievements | B4 | – | – | – |
-| C-10 | Rating section: headings, summary, controls | Achievements | B5 | – | – | – |
-| C-11 | Piano | Achievements | B6 | – | – | – |
-| C-12 | Extracurricular activities | Achievements | B9 | – | – | – |
-| C-13 | Data science: certificate and courses | Projects and plans | B7 | – | – | – |
-| C-14 | Project: hourly air-quality (AQI) prediction | Projects and plans | B7 | – | – | – |
-| C-15 | Project: LeetCode problem-set database | Projects and plans | B8 | – | – | – |
-| C-16 | Plans for the next years | Projects and plans | B11 | – | – | – |
-| C-17 | Contact form labels and validation messages | Contact | own wording | – | – | – |
-| C-18 | Privacy statement | Contact | section 6 below | – | – | – |
-| C-19 | Error page text | Error page | own wording | – | – | – |
-| C-20 | Page titles and descriptions | all | own wording | – | – | – |
+| C-01 | Name and short introduction | Home | B1, B2, A3 | draft | draft | draft |
+| C-02 | Navigation labels, buttons, language names | all | own wording | draft | draft | draft |
+| C-03 | KBTU: school, major, year, expected graduation | Education | B2 | draft | draft | draft |
+| C-04 | Previous schools | Education | B3 | draft | draft | draft |
+| C-05 | Completed subjects with one line each | Education | B8 | draft | draft | draft |
+| C-06 | ICPC results, seasons 2025–2026 and 2026–2027 | Achievements | B4 | draft | draft | draft |
+| C-07 | Olympiad diploma, 2023–2024 | Achievements | B4 | draft | draft | draft |
+| C-08 | WECODE 2026 result | Achievements | B4 | draft | draft | draft |
+| C-09 | Problem author and tester, KBTU Open 2026 | Achievements | B4 | draft | draft | draft |
+| C-10 | Rating section: headings, summary, controls | Achievements | B5 | draft | draft | draft |
+| C-11 | Piano | Achievements | B6 | draft | draft | draft |
+| C-12 | Extracurricular activities | Achievements | B9 | draft | draft | draft |
+| C-13 | Data science: certificate and courses | Projects and plans | B7 | draft | draft | draft |
+| C-14 | Project: hourly air-quality (AQI) prediction | Projects and plans | B7 | draft | draft | draft |
+| C-15 | Project: LeetCode problem-set database | Projects and plans | B8 | draft | draft | draft |
+| C-16 | Plans for the next years | Projects and plans | B11 | draft | draft | draft |
+| C-17 | Contact form labels and validation messages | Contact | own wording | draft | draft | draft |
+| C-18 | Privacy statement | Contact | section 6 below | draft | draft | draft |
+| C-19 | Error page text | Error page | own wording | draft | draft | draft |
+| C-20 | Page titles and descriptions | all | own wording | draft | draft | draft |
 
 ## 2. Items that are not my own text
 
@@ -67,11 +67,11 @@ Status per language: `–` not written, `draft` written and awaiting my review, 
 | Home address, date of birth, document numbers | Omitted | Never published |
 | Grades and GPA | Omitted | Subjects are listed without grades |
 | Certificate numbers and scans | Omitted | |
-| Data about visitors | Not collected | No forms are stored, no cookies, no analytics |
+| Data about visitors | Not collected | No forms are stored, no cookies of my own, no analytics |
 
 ## 4. Other people
 
-- **Teammates** are not named. The site says "a three-person team" and gives the team name.
+- **Teammates** are not named. The site gives only the team name.
 - **The second tester** is referred to without a name unless they agree to be named.
 - No photographs or details of anyone else appear on the site or in the repository.
 
@@ -98,8 +98,9 @@ No phone number or messenger account is published.
 
 The privacy statement on the Contact page says, in all three languages:
 
-- the site uses no cookies and no analytics;
-- it loads nothing from other websites;
+- the site sets no cookies of its own and uses no analytics;
+- the hosting provider's browser check sets one technical cookie, which I cannot switch off;
+- the site loads nothing from other websites;
 - it stores no personal data, and the contact form sends nothing to the site;
-- the only things kept are the language choice and the sound on/off choice, saved in the visitor's
-  own browser.
+- the visitor's own browser keeps three things and nothing else: the language, whether sound is on
+  and, until the tab is closed, the place in the melody.

@@ -52,15 +52,16 @@ Browser tests run in three configurations: Edge at 1280×720, Edge at 375×667 w
 
 | Level | Tests | Passed | Failed |
 |---|---|---|---|
-| Unit | 79 | 79 | 0 |
-| Browser | 47 tests, 141 runs in the three configurations | 139 runs | 0 |
+| Unit | 86 | 86 | 0 |
+| Browser | 49 tests, 147 runs in the three configurations | 145 runs | 0 |
 | Manual | 9 checks | recorded in [manual-checks.json](manual-checks.json) | |
 
-Two of the 141 browser runs are skipped on purpose: the test for the height of touch targets (AC-11)
+Two of the 147 browser runs are skipped on purpose: the test for the height of touch targets (AC-11)
 only makes sense at phone width, so it does not run in the two laptop configurations.
 
-Of the 27 acceptance criteria, 26 have at least one passing automated test. AC-27, the comparison with
-my wireframe and style rules, is a manual check only.
+All 27 acceptance criteria have at least one passing automated test. For AC-27 the tests cover the
+style rules a program can check (colours, fonts, edges, movement); the comparison of the pages with
+my wireframe remains a manual check.
 
 ## 5. What the tests found
 
