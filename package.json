@@ -15,7 +15,8 @@
     "safety": "node tools/check-safety.js",
     "serve": "node tools/serve.js",
     "rating": "node tools/fetch-rating.js Kanich",
-    "diagrams": "node tools/docs/render-diagrams.js"
+    "diagrams": "node tools/docs/render-diagrams.js",
+    "docx": "node tools/docs/make-docx.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
