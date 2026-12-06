@@ -48,6 +48,26 @@ test('AC-06 Kazakh and Russian pages are written in Cyrillic, not left in Englis
   }
 });
 
+// Names that are written the same in every language.
+const NAMES = ['Rating Sonata', 'Codeforces', 'Kanich', 'ICPC', 'WECODE', 'SDU'];
+
+// Every text of a language file with its key: { a: { b: 'x' } } gives [['a.b', 'x']].
+const everyText = (value, key = '') =>
+  typeof value === 'string'
+    ? [[key, value]]
+    : Object.entries(value).flatMap(([name, inner]) => everyText(inner, key ? `${key}.${name}` : name));
+
+test('AC-06 no Kazakh or Russian text is left in English: a text without Cyrillic is a number or a name', async () => {
+  const { texts } = await loadContent(contentDir);
+  for (const lang of ['kk', 'ru']) {
+    for (const [key, value] of everyText(texts[lang])) {
+      if (CYRILLIC.test(value)) continue;
+      const rest = NAMES.reduce((text, name) => text.replaceAll(name, ''), value).replace(/\{\w+\}/g, '');
+      assert.doesNotMatch(rest, /[A-Za-z]/, `${lang} ${key}: "${value}"`);
+    }
+  }
+});
+
 test('AC-06 the Kazakh text is Kazakh, not a copy of the Russian text', async () => {
   const { texts } = await loadContent(contentDir);
   assert.match(texts.kk.index.lead, KAZAKH_ONLY);

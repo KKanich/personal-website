@@ -63,6 +63,23 @@ test('AC-23 the scan finds unfinished text and grades in what becomes the websit
   );
 });
 
+test('AC-23 the scan finds a grade average written in English, Russian or Kazakh', async () => {
+  await withFiles(
+    {
+      'content/en.json': `{ "a": "my ${'grade'} ${'point'} average is high" }\n`,
+      'content/ru.json': `{ "a": "мой ${'средний'} ${'балл'} высокий" }\n`,
+      'content/kk.json': `{ "a": "менің ${'орташа'} ${'балым'} жоғары" }\n`,
+    },
+    async (folder) => {
+      const findings = await scan(folder);
+      assert.deepEqual(
+        findings.map((f) => `${f.file} ${f.rule}`).sort(),
+        ['content/en.json grade', 'content/kk.json grade', 'content/ru.json grade'],
+      );
+    },
+  );
+});
+
 test('AC-23 ordinary numbers and dates are not mistaken for phone numbers', async () => {
   await withFiles(
     { 'content/data.json': '{ "date": "2023-11-24", "rating": 1774, "prize": "100 000", "x": "80 240 1000 300" }\n' },
