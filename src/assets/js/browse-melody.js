@@ -2,7 +2,7 @@
 // and every scroll point that comes into view plays the next notes of the melody.
 // Nothing sounds before the visitor has pressed the switch.
 
-import { start, stop, playNotes } from './audio.js';
+import { start, stop, playNotes, isRunning } from './audio.js';
 import { isPlaying } from './sonata/player.js';
 
 // What counts as a scroll point: headings, staff rules, table rows, list items and fact rows.
@@ -37,11 +37,15 @@ function loadMelody() {
 }
 
 // Plays the next group of notes and remembers the place, so the next page continues from there.
-async function playNextStep() {
+// fromPress says whether a press caused it; the other cause is scrolling.
+async function playNextStep(fromPress) {
   if (!on || isPlaying()) return; // while the rating melody plays, this melody waits
   start();
   const steps = await loadMelody();
   if (!on) return; // switched off while the file was loading
+  // A press always gets sound. Scrolling gets it only if the browser already lets sound through;
+  // on a newly opened page it may not, and then the melody waits here instead of moving on unheard.
+  if (!fromPress && !isRunning()) return;
   const saved = Number(read(sessionStorage, 'melodyStep'));
   const place = Number.isInteger(saved) && saved >= 0 ? saved % steps.length : 0;
   write(sessionStorage, 'melodyStep', String(place + 1));
@@ -61,7 +65,7 @@ function watchScrollPoints() {
         pageJustOpened = false;
         return;
       }
-      if (arrived.length > 0) playNextStep();
+      if (arrived.length > 0) playNextStep(false);
     },
     { rootMargin: '0px 0px -20% 0px' }, // a point has "arrived" when it is above the lowest fifth of the screen
   );
@@ -83,7 +87,7 @@ export function setUpSound(button) {
     write(localStorage, 'sound', on ? 'on' : 'off');
     show();
     if (on) {
-      playNextStep(); // the press that switches sound on is the first one that sounds
+      playNextStep(true); // the press that switches sound on is the first one that sounds
     } else {
       stop(); // silence at once
       document.dispatchEvent(new Event('soundoff')); // the rating melody stops too
@@ -94,7 +98,7 @@ export function setUpSound(button) {
   // The Play button of the rating melody is left out: it starts its own music.
   document.addEventListener('click', (event) => {
     const pressed = event.target.closest('button, summary');
-    if (pressed && pressed !== button && !pressed.hasAttribute('data-play')) playNextStep();
+    if (pressed && pressed !== button && !pressed.hasAttribute('data-play')) playNextStep(true);
   });
 
   watchScrollPoints();

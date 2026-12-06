@@ -29,6 +29,10 @@ export function start() {
   if (context.state === 'suspended') context.resume();
 }
 
+// True when notes would be heard at once. Before the first press on a page the browser keeps
+// the sound engine waiting; notes started then would pile up and all sound at the first press.
+export const isRunning = () => context !== null && context.state === 'running';
+
 // Plays the given notes together. Each note starts at once and fades out, like a struck string.
 export function playNotes(names, seconds = 1.5) {
   if (!context) return;
