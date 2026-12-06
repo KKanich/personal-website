@@ -3,12 +3,13 @@
 
 const SEMITONES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }; // distance from C inside one octave
 
-// "A4" -> 440, "Db4" -> 277.18. A name is a letter, an optional # or b, and an octave number.
+// "A4" -> 440, "Db4" -> 277.18. A name is a letter, up to two # or b, and an octave number.
 export function noteToFrequency(name) {
-  const match = /^([A-G])([#b]?)(\d)$/.exec(name);
+  const match = /^([A-G])(#{0,2}|b{0,2})(\d)$/.exec(name);
   if (!match) throw new Error(`Not a note name: ${name}`);
   const [, letter, accidental, octave] = match;
-  const shift = accidental === '#' ? 1 : accidental === 'b' ? -1 : 0;
+  // Each # is one key up, each b one key down. The melody has a double flat (Bbb4).
+  const shift = accidental.startsWith('#') ? accidental.length : -accidental.length;
   // Number the keys so that A4 is 69 (the MIDI numbering). One key up multiplies
   // the frequency by the twelfth root of 2, so twelve keys up doubles it.
   const key = (Number(octave) + 1) * 12 + SEMITONES[letter] + shift;

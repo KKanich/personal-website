@@ -18,13 +18,18 @@ test('AC-17 a flat lowers and a sharp raises the note by one semitone', () => {
   assert.ok(noteToFrequency('Bb3') < noteToFrequency('B3'));
 });
 
+test('AC-19 a double flat lowers the note by two semitones, as in bar 2 of the melody', () => {
+  assert.equal(noteToFrequency('Bbb4'), noteToFrequency('A4'));
+  assert.equal(noteToFrequency('F##4'), noteToFrequency('G4'));
+});
+
 test('AC-17 a higher note has a higher frequency', () => {
   const upwards = ['Db3', 'Eb3', 'F3', 'Ab3', 'Bb3', 'Db4', 'F4', 'Bb5'].map(noteToFrequency);
   for (let i = 1; i < upwards.length; i += 1) assert.ok(upwards[i] > upwards[i - 1]);
 });
 
 test('AC-17 a name that is not a note is refused', () => {
-  for (const wrong of ['H4', 'A', '4A', 'Abb4', '', 'a4']) {
+  for (const wrong of ['H4', 'A', '4A', 'Abbb4', 'A#b4', '', 'a4']) {
     assert.throws(() => noteToFrequency(wrong), /Not a note name/, wrong);
   }
 });
