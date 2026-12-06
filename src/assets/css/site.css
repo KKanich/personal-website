@@ -216,9 +216,13 @@ section > p { max-width: 42rem; margin: 0 0 1rem; }
 .score .score__narrow { display: none; }
 .score__narrow text { font-size: 18px; }
 
-/* The note that is sounding. The peak note is blue already, so the mark is size, not colour alone. */
-.score .is-on .note { fill: var(--accent); stroke: var(--accent); stroke-width: 5; }
-.score .is-on .stem { stroke: var(--accent); stroke-width: 3; }
+/* The note that is sounding. The peak note is blue already, so the mark is size, not colour alone.
+   The mark runs along the chart, so a visitor who asked for reduced motion does not get it;
+   the date and rating beside the button still say where the melody is. */
+@media (prefers-reduced-motion: no-preference) {
+  .score .is-on .note { fill: var(--accent); stroke: var(--accent); stroke-width: 5; }
+  .score .is-on .stem { stroke: var(--accent); stroke-width: 3; }
+}
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1.25rem 0 0; }
 .now { font: 0.8125rem var(--mono); }
