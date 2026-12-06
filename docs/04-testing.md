@@ -52,11 +52,11 @@ Browser tests run in three configurations: Edge at 1280×720, Edge at 375×667 w
 
 | Level | Tests | Passed | Failed |
 |---|---|---|---|
-| Unit | 91 | 91 | 0 |
-| Browser | 49 tests, 147 runs in the three configurations | 145 runs | 0 |
+| Unit | 94 | 94 | 0 |
+| Browser | 50 tests, 150 runs in the three configurations | 148 runs | 0 |
 | Manual | 9 checks | recorded in [manual-checks.json](manual-checks.json) | |
 
-Two of the 147 browser runs are skipped on purpose: the test for the height of touch targets (AC-11)
+Two of the 150 browser runs are skipped on purpose: the test for the height of touch targets (AC-11)
 only makes sense at phone width, so it does not run in the two laptop configurations.
 
 All 27 acceptance criteria have at least one passing automated test. For AC-27 the tests cover the
