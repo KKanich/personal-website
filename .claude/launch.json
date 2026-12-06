@@ -2,10 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.js", "dist", "4173"],
+      "port": 4173
+    },
+    {
       "name": "prototype",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/serve.js", "docs/prototype", "4173"],
-      "port": 4173
+      "runtimeArgs": ["tools/serve.js", "docs/prototype", "4174"],
+      "port": 4174
     }
   ]
 }
