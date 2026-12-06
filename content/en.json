@@ -30,6 +30,8 @@
     "chartSummary": "Contests: {count}, from {first} to {last}. Lowest {lowest}, highest {highest}, current {current}.",
     "caption": "One note per rated contest, {first} to {last}. The five lines are 600, 900, 1200, 1500 and 1800 points; bar lines separate the years. Lowest {lowest}, highest {highest}, now {current}.",
     "tableSummary": "The same data as a table",
+    "play": "Play the rating",
+    "stop": "Stop",
     "colDate": "Date",
     "colContest": "Contest",
     "colRank": "Place",

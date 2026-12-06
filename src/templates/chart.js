@@ -65,7 +65,7 @@ function system(items, width, marked) {
     const stemEnd = round(stemUp ? y - 34 : y + 34);
     const peak = item.index === marked.highest ? ' peak' : '';
     parts.push(
-      `<g class="tone${peak}"><title>${e(item.date)}: ${e(item.newRating)}</title>` +
+      `<g class="tone${peak}" data-i="${item.index}"><title>${e(item.date)}: ${e(item.newRating)}</title>` +
         `<line class="stem" x1="${stemX}" x2="${stemX}" y1="${y}" y2="${stemEnd}"/>` +
         `<ellipse class="note" cx="${x}" cy="${y}" rx="7.5" ry="5.4" transform="rotate(-20 ${x} ${y})"/></g>`,
     );
@@ -96,13 +96,16 @@ export function ratingChart(contests, text) {
   const half = Math.ceil(items.length / 2);
   const label = e(`${fill(text.chartTitle, numbers)}. ${fill(text.chartSummary, numbers)}`);
 
-  return `<figure class="score">
+  // The ratings travel with the chart, so the player script needs no second data file.
+  // The Play button stays hidden until that script runs: without scripts it could do nothing.
+  return `<figure class="score" data-ratings="${e(ratings.join(','))}">
 <svg class="score__wide" viewBox="0 0 1000 300" role="img" aria-label="${label}">${system(items, 1000, marked)}</svg>
 <div class="score__narrow" role="img" aria-label="${label}">
 <svg viewBox="0 14 540 280" aria-hidden="true" focusable="false">${system(items.slice(0, half), 540, marked)}</svg>
 <svg viewBox="0 14 540 280" aria-hidden="true" focusable="false">${system(items.slice(half), 540, marked)}</svg>
 </div>
 <figcaption>${e(fill(text.caption, numbers))}</figcaption>
+<p class="actions"><button type="button" class="button" data-play data-stop="${e(text.stop)}" hidden>${e(text.play)}</button><span class="now" data-now></span></p>
 </figure>`;
 }
 
