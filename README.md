@@ -35,3 +35,8 @@ Work in progress. This file is updated as each part lands.
 `AGENTS.md` is the single instruction file for any agent (Codex, Claude Code, others). It sets the
 scope, the test-first workflow, the definition of done, and the guardrails on privacy, secrets and
 honesty. Checks that matter are enforced by tests, not by trusting the agent.
+
+## Licence
+
+The code is under the MIT licence (see `LICENSE`). The texts in `content/` and any photo of the owner
+are all rights reserved.
