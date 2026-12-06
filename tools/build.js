@@ -48,7 +48,7 @@ export async function build({ contentDir = 'content', srcDir = 'src', outDir = '
     path.join(outDir, '404.html'),
     renderBare({
       lang: site.fallbackLanguage,
-      title: `${fallback.notFound.heading} — ${fallback.site.name}`,
+      title: fallback.notFound.title,
       description: fallback.notFound.text,
       body: notFound(texts, site),
     }),

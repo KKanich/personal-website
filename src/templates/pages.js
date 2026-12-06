@@ -28,7 +28,7 @@ ${staffRule()}
 <section>
 <p class="label">${e(text.rating.label)}</p>
 <h2>${e(text.rating.heading)}</h2>
-${ratingChart(rating.contests, text.rating)}
+${ratingChart(rating.contests, text.rating, rating.savedOn)}
 <p class="actions"><a href="/${e(lang)}/achievements.html#rating">${e(t.ratingMore)}</a></p>
 </section>`;
 }
@@ -73,7 +73,7 @@ ${staffRule()}
 <section id="rating">
 <p class="label">${e(text.rating.label)}</p>
 <h2>${e(text.rating.heading)}</h2>
-${ratingChart(rating.contests, text.rating)}
+${ratingChart(rating.contests, text.rating, rating.savedOn)}
 ${ratingTable(rating.contests, text.rating)}
 </section>
 ${staffRule()}
@@ -177,6 +177,6 @@ export function notFound(texts, site) {
     })
     .join(`\n${staffRule()}\n`);
 
-  return `<h1 class="page">404</h1>
+  return `<h1 class="page">${e(texts[site.fallbackLanguage].notFound.code)}</h1>
 ${blocks}`;
 }

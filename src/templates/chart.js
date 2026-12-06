@@ -84,7 +84,8 @@ function system(items, width, marked) {
 
 // The chart: one long system for wide screens and two shorter ones for phones.
 // The stylesheet shows only one of the two layouts.
-export function ratingChart(contests, text) {
+// savedOn is the day the history was saved; the caption names it, so that "now" has a date.
+export function ratingChart(contests, text, savedOn) {
   const numbers = summary(contests);
   const ratings = contests.map((contest) => contest.newRating);
   const marked = {
@@ -105,7 +106,7 @@ export function ratingChart(contests, text) {
 <svg viewBox="0 14 540 280" aria-hidden="true" focusable="false">${system(items.slice(half), 540, marked)}</svg>
 </div>
 <p class="actions"><button type="button" class="button" data-play data-stop="${e(text.stop)}" hidden>${e(text.play)}</button><span class="now" data-now></span></p>
-<figcaption>${e(fill(text.caption, numbers))}</figcaption>
+<figcaption>${e(fill(text.caption, { ...numbers, savedOn }))}</figcaption>
 </figure>`;
 }
 

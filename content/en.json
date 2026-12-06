@@ -21,6 +21,8 @@
     "choose": "Choose a language"
   },
   "notFound": {
+    "code": "404",
+    "title": "Page not found — Rating Sonata",
     "heading": "Page not found",
     "text": "This address does not exist on the site.",
     "home": "Go to the home page"
@@ -30,7 +32,7 @@
     "heading": "My rating, written as a score",
     "chartTitle": "Rating history of Kanich on Codeforces",
     "chartSummary": "Contests: {count}, from {first} to {last}. Lowest {lowest}, highest {highest}, current {current}.",
-    "caption": "One note per rated contest, {first} to {last}. The five lines are 600, 900, 1200, 1500 and 1800 points; bar lines separate the years. Lowest {lowest}, highest {highest}, now {current}.",
+    "caption": "One note per rated contest, {first} to {last}. The five lines are 600, 900, 1200, 1500 and 1800 points; bar lines separate the years. Lowest {lowest}, highest {highest}, {current} as of {savedOn}.",
     "tableSummary": "The same data as a table",
     "play": "Play the rating",
     "stop": "Stop",
