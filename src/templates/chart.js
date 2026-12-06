@@ -104,8 +104,8 @@ export function ratingChart(contests, text) {
 <svg viewBox="0 14 540 280" aria-hidden="true" focusable="false">${system(items.slice(0, half), 540, marked)}</svg>
 <svg viewBox="0 14 540 280" aria-hidden="true" focusable="false">${system(items.slice(half), 540, marked)}</svg>
 </div>
-<figcaption>${e(fill(text.caption, numbers))}</figcaption>
 <p class="actions"><button type="button" class="button" data-play data-stop="${e(text.stop)}" hidden>${e(text.play)}</button><span class="now" data-now></span></p>
+<figcaption>${e(fill(text.caption, numbers))}</figcaption>
 </figure>`;
 }
 

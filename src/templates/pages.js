@@ -130,9 +130,9 @@ function contact(text, { site }) {
 <p>${e(t.formIntro)}</p>
 <p data-no-script>${e(t.noScript)}</p>
 <form data-contact hidden novalidate data-user="${e(site.emailUser)}" data-domain="${e(site.emailDomain)}" data-subject="${e(t.subject)}" data-messages="${e(JSON.stringify(t.errors))}">
-${field('name', t.name, '<input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="e-name">')}
-${field('email', t.email, '<input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="e-email">')}
-${field('message', t.message, '<textarea id="f-message" name="message" rows="6" maxlength="2000" aria-describedby="e-message"></textarea>')}
+${field('name', t.name, '<input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="e-name">')}
+${field('email', t.email, '<input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email">')}
+${field('message', t.message, '<textarea id="f-message" name="message" rows="6" maxlength="2000" required aria-describedby="e-message"></textarea>')}
 <p><button class="button" type="submit">${e(t.send)}</button></p>
 </form>
 </section>
