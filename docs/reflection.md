@@ -27,9 +27,9 @@ diagrams and a new upload.
 
 **What I did not finish.** The test with another person did not happen, and the manual checks on my
 phone, in Firefox and by ear are recorded as not run. The wireframes were drawn late, after the
-prototype, so they document the layout more than they guided it. When I wrote this, the last changes
-were on GitHub, but the upload of the final build still had to be repeated, and the automated tests
-had run completely only on my laptop, not against the public address.
+prototype, so they document the layout more than they guided it. The final build went onto
+the server only in the last hour before the deadline, so the automated tests ran completely only on
+my laptop, not against the public address.
 
 **Working with the assistant.** It was fast at drafts, tests and records, and it was wrong often
 enough that checking stayed my job. Its first plan depended on the folders of one tool. One record

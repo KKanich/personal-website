@@ -9,9 +9,9 @@ Where the site is published, what was checked on the public address, and what th
 | Public address | <https://24b032134.42web.io> |
 | Host | InfinityFree, free plan |
 | Uploaded | 6 December 2026, by me. The upload is the contents of `dist/` placed in `/htdocs` |
-| Built from commit | First upload: `1b5deb1`. I uploaded the whole of `dist/` again later the same evening |
+| Built from commit | First upload: `1b5deb1`. Final upload: built at 22:37 from `f8e5401` and on the server at 23:20 |
 | Source | <https://github.com/KKanich/personal-website> |
-| Release tag | `v1.0.0`, on the last commit of 6 December 2026. The commit id is in `04_Demo.txt` |
+| Release tag | `v1.0.0`: the source of the build that is on the server. The commits after it change records only; the id of the last one is in `04_Demo.txt` |
 | Launch date | 6 December 2026 |
 
 ## 2. First check of the public address
@@ -48,6 +48,17 @@ automated run:
 | The server has the final build | **Failed** | The header still showed the old name "Rating Sonata", and `lang.js` on the server still chose the language from the browser setting. The final commit names the site "Kanich Website" and makes the start page wait (AC-05) |
 | Browser tests against the public address | Not repeated | A complete run only makes sense on the final build |
 
+**Third look, 6 December 2026, 23:20, after I uploaded the final build.** By hand, in the same
+browser, ten addresses read fresh from the server:
+
+| Check | Result | What was seen |
+|---|---|---|
+| The server has the final build in all three languages | Passed | `/kk/education.html`, `/ru/education.html` and `/en/education.html`: status 200, each in its own language, header name "Kanich Website" |
+| The start page waits for a choice | Passed | `/` has its three language links, and `lang.js` on the server no longer reads the browser language |
+| The host adds nothing to my pages | Passed for eight files | The start page, the three education pages, the Kazakh achievements page, the English home page, `lang.js` and `scroll-points.js` have the same length as the files in `dist/` |
+| The server sends my security header | Passed | Content-Security-Policy arrives with the start page |
+| The photo is there and light | Passed | `/assets/img/kanat.jpg`: status 200, 199 KiB |
+
 ## 3. Hosting limitations observed
 
 | Limitation | Effect on the site |
@@ -60,8 +71,7 @@ automated run:
 
 Open at the time of submission:
 
-- Upload the final build (the whole of `dist/`), then repeat section 2 completely, with the browser
-  tests one at a time.
+- A complete run of the browser tests against the public address, one at a time.
 - Find out where the redirect of the folder addresses leads.
 - Screenshots of the public site on laptop and phone. The screenshots in
   [screenshots/](screenshots/) show the first version on my laptop.
