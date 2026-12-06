@@ -1,0 +1,264 @@
+/* Design prototype. Three colours only: paper, ink, accent. System fonts only. */
+
+:root {
+  --paper: #f7f3ea;
+  --ink: #16130f;
+  --accent: #1f3fd0;
+  --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", Menlo, monospace;
+  --gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--sans);
+}
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: 68rem; margin-inline: auto; padding-inline: var(--gap); }
+
+.skip {
+  position: absolute;
+  top: -5rem;
+  left: var(--gap);
+  z-index: 2;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus { top: 0.5rem; }
+
+/* ---- Header: site name, sound switch, languages ---- */
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0 1.25rem;
+  padding-block: 0.5rem;
+}
+
+.brand {
+  font: italic 1.25rem/1 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sound {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 0.8125rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sound[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.langs { display: flex; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.langs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  color: var(--ink);
+}
+.langs a[aria-current] {
+  font-weight: 700;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+}
+
+/* ---- Navigation: five white keys, the current page is the pressed key ---- */
+
+.keys ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--ink);
+  border-top-width: 4px;
+  border-right: 0;
+}
+.keys li { position: relative; }
+.keys a {
+  display: flex;
+  align-items: flex-end;
+  height: 4.75rem;
+  padding: 0.6rem 0.8rem;
+  border-right: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.keys a:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
+.keys a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+
+/* Black keys sit between C-D, D-E and F-G, as on a real keyboard. Decoration only. */
+.keys li:nth-child(1)::after,
+.keys li:nth-child(2)::after,
+.keys li:nth-child(4)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -0.6rem;
+  z-index: 1;
+  width: 1.2rem;
+  height: 55%;
+  background: var(--ink);
+  border: 1px solid var(--paper);
+  border-top: 0;
+  pointer-events: none;
+}
+
+/* ---- Introduction ---- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: end;
+  gap: var(--gap);
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(3rem, 11vw, 6.5rem)/0.95 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.meta,
+.label {
+  margin: 0.9rem 0 0;
+  font: 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.label { margin: 0 0 0.4rem; }
+
+.lead { max-width: 34rem; margin: 1.1rem 0 0; font-size: 1.1875rem; }
+
+.glance { margin: 0; border-top: 1px solid var(--ink); }
+.glance div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+.glance dt { font: 1.375rem/1.2 var(--mono); }
+.glance dd { margin: 0; font-size: 0.9375rem; line-height: 1.4; }
+
+/* ---- Staff rule between sections ---- */
+
+.staff { display: block; width: 100%; height: 1.0625rem; }
+.staff line { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; }
+
+/* ---- Sections ---- */
+
+section { padding-block: clamp(1.5rem, 4vw, 2.75rem); }
+
+h2 { margin: 0 0 1rem; font: 400 clamp(1.5rem, 4vw, 2.125rem)/1.15 var(--serif); }
+
+/* ---- Rating score ---- */
+
+.score { margin: 0; }
+.score svg { display: block; width: 100%; height: auto; }
+.score .line,
+.score .bar { stroke: var(--ink); stroke-width: 1; }
+.score .stem { stroke: var(--ink); stroke-width: 1.4; }
+.score .note { fill: var(--ink); }
+.score .peak .note { fill: var(--accent); }
+.score .peak .stem { stroke: var(--accent); }
+.score text { fill: var(--ink); font: 12px var(--mono); }
+.score .mark { font-weight: 700; }
+.score .mark--peak { fill: var(--accent); }
+.score figcaption { max-width: 46rem; margin-top: 0.75rem; font-size: 0.9375rem; }
+
+/* On a phone the score wraps onto two staves, as sheet music does. */
+.score__narrow { display: none; }
+.score__narrow text { font-size: 18px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1.25rem 0 0; }
+
+.button {
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 1rem var(--sans);
+  cursor: pointer;
+}
+.button--quiet { background: transparent; color: var(--ink); }
+
+/* ---- Results table ---- */
+
+.results { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+.results th,
+.results td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
+  vertical-align: top;
+}
+.results thead th {
+  border-bottom-width: 2px;
+  font: 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.results td:first-child { font-family: var(--mono); white-space: nowrap; }
+
+/* ---- Footer ---- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  padding-block: 1rem 2rem;
+  border-top: 1px solid var(--ink);
+  font: 0.8125rem/1.6 var(--mono);
+}
+
+/* ---- Phone ---- */
+
+@media (max-width: 52rem) {
+  .intro { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 42rem) {
+  .top { grid-template-columns: 1fr auto; }
+  .langs { grid-column: 1 / -1; margin-inline: -0.6rem; }
+
+  /* Keys become tall and narrow; labels run up the key. */
+  .keys a { justify-content: center; height: 6.75rem; padding: 0.5rem 0; }
+  .keys a span { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .keys li:nth-child(1)::after,
+  .keys li:nth-child(2)::after,
+  .keys li:nth-child(4)::after { right: -0.45rem; width: 0.9rem; height: 45%; }
+
+  .score .score__wide { display: none; }
+  .score .score__narrow { display: block; }
+
+  .results td:first-child { white-space: normal; }
+}
