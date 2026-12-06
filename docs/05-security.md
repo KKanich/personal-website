@@ -31,7 +31,7 @@ mail address, and my two accounts.
 | 9 | A secret ends up in the repository | The project has no secret. Hosting credentials are typed by me in the host's own page and nowhere else. `.gitignore` excludes `.env`, key files and credential files; the scan looks for keys and secret-looking values | Unit tests AC-23 |
 | 10 | A vulnerable dependency | The deployed site has none. Development tools are three: Playwright, axe-core and Mermaid | `npm audit --omit=dev`: 0 vulnerabilities. `npm audit`: 2 of low severity, see section 5 |
 | 11 | Visitors can list the files of a folder | `Options -Indexes` in `.htaccess` | Unit test AC-21 on the file; on the public site after upload |
-| 12 | Sound used against the visitor's will | No sound engine is created before a press; sound is off by default; one switch silences everything | Browser tests AC-18 and AC-19 |
+| 12 | Sound used against the visitor's will | No sound engine is created before a press; sound is off by default; switching sound off silences everything at once, the rating melody included. The rating melody starts only from its own Play button, which becomes Stop while it plays | Browser tests AC-18 and AC-19 |
 | 13 | The site or my account is lost | The whole site is rebuilt from the repository with `npm run build`. The repository is on my laptop and on GitHub, and each release has a tag | The tag and commit of each release are written in the launch record |
 
 ## 3. What a visitor's input can reach

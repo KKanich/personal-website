@@ -31,6 +31,7 @@ that happened.
 | Sound | A request that I write down the notes of Clair de Lune | I asked the assistant to work out the note groups itself. It read them from a public-domain edition; whether they sound right is my check by ear |
 | Design | A static prototype of the home page | I looked at it and approved building the site in this direction |
 | Tools, publishing | Three development tools; a push to GitHub | Each was done only after my yes |
+| Review | A recommendation for each finding of the second agent that was still open | I accepted them, including the two rejections (section 5) |
 
 ## 3. Context instead of long prompts
 
@@ -69,6 +70,8 @@ All entries: Claude Code, 6 December 2026.
 | 5 | 11:46 – 11:54 | Prototype | "Let's check the first version of website design…" | A static prototype of the home page with my real rating history | Both layouts of the chart showed at 375 px | Style rule corrected | The preview at 1280 px and 375 px |
 | 6 | 11:55 – 12:51 | Implementation and tests | "Yes, build it" | The site, both sound features, unit and browser tests, traceability, the testing and security records, the Word export | A double flat the sound code refused; a mail link no test could observe; one wrong test; one commit that mixed two steps; a code comment that was false; a record that said I had accepted things I had not looked at yet | Listed in [04-testing.md](04-testing.md), section 5; comment and record reworded before they were committed | `npm test`, `npm run test:e2e` in Edge and Chrome, the preview |
 | 7 | 12:38 – 13:10 | Review | The prompt to the second agent | Twelve findings | Section 5 | Section 5 | Each finding checked in the code, by its command or by a failing test |
+| 8 | 19:47 – 19:53 | Testing the public site | "It is uploaded", with three questions about the code | The first check of the public address and the [launch record](07-launch.md) | The Kazakh and Russian folders were not on the server; the test run, three at a time, made the host refuse my computer for an hour | Public runs go one at a time and stop at the third failure (`f9b2477`); the whole site is to be uploaded again | Response headers and file lengths read in the browser; the report of the stopped run |
+| 9 | 19:58 – 20:08 | Refactoring and review decisions | "Yes, apply them", after the assistant listed the open findings with a recommendation for each | Tests and code for findings 9 and 11, wording for finding 4, the two rejections | Two changes of code went into one commit; the accessibility test ran out of its 30 seconds once, while diagrams were rendered at the same time | The commit is noted here; that test got more time | `npm test`, `npm run test:e2e` |
 
 ## 5. Agent review
 
@@ -86,21 +89,38 @@ fails.
 | 1 | The highlight that runs along the chart ignores the reduced-motion setting (S-07) | A new browser test with reduced motion requested failed: the playing note still had the thick blue outline | Fixed: test `ae6ce57`, code `6a22795` |
 | 2 | AC-27 had no automated test, and the wireframe it refers to is not in the repository | True: traceability showed AC-27 as not run; there is no wireframe file | Four unit tests for the style rules a program can check (`735a363`). The wireframe is open |
 | 3 | On a page opened with sound remembered as on, scrolling moves the melody on although the browser lets no sound through yet; the notes then sound together at the first press | A new browser test, with a sound recorder that stays suspended until a press, failed: the melody was at step 2 and nothing had been heard | Fixed in another way than proposed: test `b53d445`, code `69a2f12`. See below |
-| 4 | Wording errors in Russian and Kazakh in six places, one on the first screen | Open: I read the texts myself | Open |
+| 4 | Wording errors in Russian and Kazakh in six places, one on the first screen | Read each place in the content files: the Russian fact row read «44 рейтинговые контесты», the piano sentence named Chopin for the nocturnes only, the Kazakh graduation row had lost "expected" | Accepted for five places: `23234c9`. Two phrases the agent called unnatural stay as they are until I have read them again |
 | 5 | The content and privacy review no longer matched the site in four places | Compared with the content files: true in all four | Fixed: `0da5cbf` |
 | 6 | Two published identifiers are not classified: the name of the subdomain, and the part of my mail address before the @ | True: both appear in the pages and neither was in the classification table | Accepted: I looked at both again and they stay public. Both are now classified in section 3 of the privacy review |
 | 7 | Most commits exist only on my laptop, although NFR-10 asks for a remote backup | `git status`: the branch was 46 commits ahead of GitHub | Done: pushed after my yes at 13:21. GitHub holds commit `22c7f09` and the tag `v0.1-first-output`; the release procedure now asks for this before every hand-over |
-| 8 | A long message in Cyrillic gives a very long mail link; a visitor without a mail program gets no feedback | Reproduced: 2000 Cyrillic letters pass validation and give a link of about 12,000 characters; the same in Latin letters gives about 2,100 | Open |
-| 9 | Four texts say slightly more or less than my brief; the rating "now" carries no date | Compared with answers B6 and B8: true; the date the history was saved is not shown anywhere | Open |
+| 8 | A long message in Cyrillic gives a very long mail link; a visitor without a mail program gets no feedback | Reproduced: 2000 Cyrillic letters pass validation and give a link of about 12,000 characters; the same in Latin letters gives about 2,100 | Accepted in part: a Russian message of 2000 characters is now part of the manual check for AC-14. Rejected: a line that shows my address after sending. See below |
+| 9 | Four texts say slightly more or less than my brief; the rating "now" carries no date | Compared with answers B6 and B8: true; the date the history was saved is not shown anywhere | Accepted for the rating: the caption of the chart names the day the history was saved (test `e2bcfa6`, code `5ea07de`). The three sentences are mine to compare with my brief: open |
 | 10 | Three tests were weaker than what they are cited for | Read the tests: true | Fixed: every Kazakh and Russian text is checked for English leftovers and grade averages are found in three languages (`2c353d0`, `5c7d2be`); the server header must equal the policy of the pages (`2424fc9`) |
-| 11 | The form fields were not marked as required; the caption was not the last element of its figure; "404" is written in a template | Read the templates: true | First two fixed: test `2424fc9`, code `09bd8a6`. The third is open |
-| 12 | With sound switched off, the switch in the header cannot stop the rating melody, while my documents say one switch silences everything | Read the code: true | Open |
+| 11 | The form fields were not marked as required; the caption was not the last element of its figure; "404" is written in a template | Read the templates: true | Fixed. First two: test `2424fc9`, code `09bd8a6`. Third: "404" and the title of the error page now come from the content files (test `e2bcfa6`, code `5ea07de`) |
+| 12 | With sound switched off, the switch in the header cannot stop the rating melody, while my documents say one switch silences everything | Read the code: true | Rejected as a change to the code; the sentence in the security review is corrected. See below |
 
 **Finding 3, corrected.** The agent proposed not to start any note while the sound engine is not
 running. That would also have dropped the first note after a press, because the engine needs a moment
 to start after the browser allows it, and the rating melody plays its first note at once. The fix
 therefore separates the two causes: a press always plays, and only scrolling asks whether the engine
 is running. If it is not, the melody keeps its place.
+
+**Finding 8, second half: rejected.** The agent proposed to show a line with my address after a
+message was sent, for visitors whose mail program did not open. My address is not written in any
+page on purpose: a script joins its two halves only when a valid message is ready (threat 8 in the
+[security review](05-security.md), decision D-02 in the [design](03-design.md)). A line with the
+address would undo that. The GitHub link on the same page is the second way to reach me.
+
+**Finding 12: rejected as a change to the code.** The agent proposed that a press on the sound
+switch while the rating melody plays should count as "off". The Play button on the chart is a
+request for sound of its own, and while the melody plays the same button is Stop, so the visitor
+already has a control next to what they started. What was wrong was my sentence "one switch
+silences everything" in the security review; it now says what the code does.
+
+**In short.** Accepted and acted on, fully or in part: 1, 2, 4, 5, 6, 7, 8 (the manual check),
+9, 10, 11. Corrected, because the proposal would have caused a new defect: 3. Rejected: the second
+half of 8, and 12. Still open: the wireframe (2), two phrases of 4 and three sentences of 9, all
+of which are mine to read.
 
 The report also lists criteria whose tests cover only part of them. Those that concern the public
 site (HTTPS, a real phone, Firefox) are manual checks in [manual-checks.json](manual-checks.json).

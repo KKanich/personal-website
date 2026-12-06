@@ -54,7 +54,7 @@ export function setUpPlayer(figure) {
     timer = setInterval(step, STEP_MS);
   });
 
-  // The sound switch in the header silences everything, this melody included.
+  // Switching sound off in the header silences everything, this melody included.
   document.addEventListener('soundoff', () => {
     if (isPlaying()) end();
   });

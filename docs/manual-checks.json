@@ -5,7 +5,7 @@
     { "id": "AC-10", "check": "On my own phone no page needs sideways scrolling, in all three languages", "result": "not run", "date": "", "by": "", "note": "" },
     { "id": "AC-11", "check": "On my own phone I can reach every page with a thumb", "result": "not run", "date": "", "by": "", "note": "" },
     { "id": "AC-12", "check": "In Firefox on the laptop: Tab reaches everything and focus stays visible", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-14", "check": "With valid input my mail program really opens with recipient, subject and message filled in", "result": "not run", "date": "", "by": "", "note": "" },
+    { "id": "AC-14", "check": "With valid input my mail program really opens with recipient, subject and message filled in; also with a Russian message of 2000 characters", "result": "not run", "date": "", "by": "", "note": "" },
     { "id": "AC-17", "check": "By ear: the rating melody rises and falls with the chart, and Stop silences it at once", "result": "not run", "date": "", "by": "", "note": "" },
     { "id": "AC-19", "check": "By ear: with sound on, pressing and scrolling plays the opening of Clair de Lune, also after changing the page", "result": "not run", "date": "", "by": "", "note": "" },
     { "id": "AC-21", "check": "The public address opened with http:// arrives on https:// with a valid certificate", "result": "not run", "date": "", "by": "", "note": "" },

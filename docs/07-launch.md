@@ -47,6 +47,8 @@ at one page in each language by hand before any automated run.
 
 ## 4. Still to do
 
-- Upload the folders `kk` and `ru`, then repeat section 2 completely.
+- Upload the whole of `dist/` again, then repeat section 2 completely. Besides the two missing
+  folders, texts changed after the first upload (review findings 4, 9 and 11), so the files that
+  are on the server are no longer the current ones.
 - Screenshots of the public site on laptop and phone.
 - The release tag and the final commit id.
