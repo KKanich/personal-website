@@ -180,6 +180,16 @@ section > p { max-width: 42rem; margin: 0 0 1rem; }
 }
 .lead { max-width: 34rem; margin: 1.1rem 0 0; font-size: 1.1875rem; }
 
+/* My photo: always a square, whatever shape the file has. */
+.portrait {
+  display: block;
+  width: 10rem;
+  height: 10rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--ink);
+  object-fit: cover;
+}
+
 .glance { margin: 0; border-top: 1px solid var(--ink); }
 .glance div {
   display: grid;

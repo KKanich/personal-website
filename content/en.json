@@ -42,7 +42,8 @@
     "colRating": "Rating"
   },
   "index": {
-    "title": "Kanat — Information Systems student at KBTU",
+    "photoAlt": "Photo of Kanat",
+    "title":"Kanat — Information Systems student at KBTU",
     "description": "Personal website of Kanat, an Information Systems student at KBTU: education, contest results, projects, and a rating history written as music.",
     "name": "Kanat",
     "facts": "Information Systems · KBTU · year 3 · graduating 2028",

@@ -2,6 +2,7 @@
 //
 // Usage: node tools/build.js
 
+import { existsSync } from 'node:fs';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -24,10 +25,13 @@ export async function build({ contentDir = 'content', srcDir = 'src', outDir = '
   }
   await rm(outDir, { recursive: true, force: true });
 
+  // My photo is not kept in the repository. The home page shows it only when its file is there.
+  const photo = existsSync(path.join(srcDir, site.photo));
+
   for (const lang of site.languages) {
     await mkdir(path.join(outDir, lang), { recursive: true });
     for (const pageId of site.pages) {
-      const body = pages[pageId](texts[lang], { lang, site, rating });
+      const body = pages[pageId](texts[lang], { lang, site, rating, photo });
       const html = renderPage({ lang, pageId, texts, site, body });
       await writeFile(path.join(outDir, lang, `${pageId}.html`), html);
     }

@@ -9,8 +9,12 @@ const pageHeading = (text) => `<h1 class="page">${e(text)}</h1>`;
 const pairs = (rows) => rows.map((row) => `<div><dt>${e(row.term)}</dt><dd>${e(row.value)}</dd></div>`).join('');
 const items = (rows) => rows.map((row) => `<li>${e(row)}</li>`).join('');
 
-function home(text, { lang, rating }) {
+function home(text, { lang, site, rating, photo }) {
   const t = text.index;
+  // The stylesheet cuts the photo to a square of 160 px, whatever shape the file has.
+  const portrait = photo
+    ? `<img class="portrait" src="/${e(site.photo)}" alt="${e(t.photoAlt)}" width="160" height="160">\n`
+    : '';
   const numbers = summary(rating.contests);
   const glance = t.glance
     .map((row) => `<div><dt>${e(fill(row.value, numbers))}</dt><dd>${e(fill(row.text, numbers))}</dd></div>`)
@@ -22,7 +26,9 @@ function home(text, { lang, rating }) {
 <p class="meta">${e(t.facts)}</p>
 <p class="lead">${e(t.lead)}</p>
 </div>
-<dl class="glance">${glance}</dl>
+<div>
+${portrait}<dl class="glance">${glance}</dl>
+</div>
 </section>
 ${staffRule()}
 <section>

@@ -3,6 +3,7 @@
   "languages": ["kk", "ru", "en"],
   "fallbackLanguage": "kk",
   "pages": ["index", "education", "achievements", "projects", "contact"],
+  "photo": "assets/img/kanat.jpg",
   "github": "https://github.com/KKanich",
   "emailUser": "ka_kairat",
   "emailDomain": "kbtu.kz"

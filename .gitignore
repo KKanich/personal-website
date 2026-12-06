@@ -14,6 +14,9 @@ reports/
 *.key
 ftp-credentials*
 
+# My photo is put in place by me and is not part of the repository
+src/assets/img/
+
 # Local, personal tool settings
 .claude/settings.local.json
 
