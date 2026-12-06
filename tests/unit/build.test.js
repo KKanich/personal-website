@@ -149,6 +149,30 @@ test('AC-24 the error page speaks three languages and links to each home page', 
   }
 });
 
+test('AC-16 every page with the chart says in its caption on which day the rating was saved', async () => {
+  const { savedOn } = await readJson(path.join(contentDir, 'rating.json'));
+  for (const lang of site.languages) {
+    for (const id of ['index', 'achievements']) {
+      const [, caption] = /<figcaption>([^<]*)<\/figcaption>/.exec(await page(lang, id));
+      assert.ok(caption.includes(savedOn), `${lang} ${id}: ${caption}`);
+    }
+  }
+});
+
+test('AC-24 the heading and the title of the error page come from the texts, not from the template', async () => {
+  const { notFound } = await import('../../src/templates/pages.js');
+  const words = { code: 'Nothing here', heading: 'h', text: 't', home: 'home' };
+  const html = notFound({ kk: { notFound: words }, ru: { notFound: words }, en: { notFound: words } }, site);
+  assert.ok(html.includes('<h1 class="page">Nothing here</h1>'));
+  assert.ok(!html.includes('404'));
+
+  const built = await readFile(path.join(out, '404.html'), 'utf8');
+  const fallback = texts[site.fallbackLanguage].notFound;
+  assert.ok(fallback.title.length > 3);
+  assert.ok(built.includes(`<title>${fallback.title}</title>`));
+  assert.ok(built.includes(`<h1 class="page">${fallback.code}</h1>`));
+});
+
 test('AC-01 the home page shows the name, the introduction and the language selector', async () => {
   for (const lang of site.languages) {
     const html = await page(lang, 'index');

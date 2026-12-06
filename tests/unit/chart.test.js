@@ -63,6 +63,12 @@ test('AC-16 the chart carries its numbers as a text alternative', () => {
   assert.ok(html.includes('<figcaption>From 2023-11-24 to 2024-03-05</figcaption>'));
 });
 
+test('AC-16 the caption can name the day the history was saved, so that "now" has a date', () => {
+  const dated = { ...text, caption: 'Now {current}, as of {savedOn}' };
+  const html = ratingChart(contests, dated, '2024-03-06');
+  assert.ok(html.includes('<figcaption>Now 1732, as of 2024-03-06</figcaption>'));
+});
+
 test('AC-16 a new year starts with a bar line and its year', () => {
   const html = ratingChart(contests, text);
   assert.ok(html.includes('class="bar"'));
