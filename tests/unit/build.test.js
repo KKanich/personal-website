@@ -281,3 +281,21 @@ test('AC-25 every page with its styles and scripts stays under 1 MiB', async () 
     assert.ok(total < 1024 * 1024, `${file} weighs ${total} bytes`);
   }
 });
+
+test('AC-17 the chart carries the ratings and a Play button that waits for the script', async () => {
+  const rating = await readJson(path.join(contentDir, 'rating.json'));
+  const ratings = rating.contests.map((contest) => contest.newRating).join(',');
+  for (const lang of site.languages) {
+    for (const id of ['index', 'achievements']) {
+      const html = await page(lang, id);
+      assert.ok(html.includes(`<figure class="score" data-ratings="${ratings}">`), `${lang}/${id}: ratings`);
+      // Each note is drawn in the wide and in the phone layout, and both carry their place in the history.
+      assert.equal(count(html, /<g class="tone[^"]*" data-i="\d+">/g), rating.contests.length * 2, `${lang}/${id}: notes`);
+      const t = texts[lang].rating;
+      assert.ok(
+        html.includes(`<button type="button" class="button" data-play data-stop="${escaped(t.stop)}" hidden>${escaped(t.play)}</button>`),
+        `${lang}/${id}: Play button, hidden until the script enables it`,
+      );
+    }
+  }
+});
