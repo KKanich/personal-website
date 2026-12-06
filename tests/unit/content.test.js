@@ -49,7 +49,7 @@ test('AC-06 Kazakh and Russian pages are written in Cyrillic, not left in Englis
 });
 
 // Names that are written the same in every language.
-const NAMES = ['Rating Sonata', 'Codeforces', 'Kanich', 'ICPC', 'WECODE', 'SDU'];
+const NAMES = ['Kanich Website', 'Codeforces', 'Kanich', 'ICPC', 'WECODE', 'SDU'];
 
 // Every text of a language file with its key: { a: { b: 'x' } } gives [['a.b', 'x']].
 const everyText = (value, key = '') =>
