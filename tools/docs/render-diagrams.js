@@ -33,7 +33,16 @@ async function launchInstalledBrowser() {
   throw new Error('Neither Microsoft Edge nor Google Chrome could be started.');
 }
 
-const sources = (await readdir(folder)).filter((name) => name.endsWith('.mmd')).sort();
+async function listSources() {
+  try {
+    return (await readdir(folder)).filter((name) => name.endsWith('.mmd')).sort();
+  } catch (error) {
+    if (error.code === 'ENOENT') return []; // the folder does not exist yet
+    throw error;
+  }
+}
+
+const sources = await listSources();
 if (sources.length === 0) {
   console.log(`No .mmd files in ${folder}`);
   process.exit(0);
