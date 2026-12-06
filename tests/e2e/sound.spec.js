@@ -84,6 +84,24 @@ test('AC-19 the choice and the place in the melody are kept on the next page, an
   expect(await stepsHeard(page, onFirstPage)).toBeGreaterThanOrEqual(1); // the melody goes on where it stopped
 });
 
+test('AC-19 on a page opened with sound already on, scrolling before the first press plays nothing and loses no notes', async ({ page }) => {
+  await recordSound(page, { waitsForPress: true }); // the browser lets no sound through before a press
+  await page.addInitScript(() => localStorage.setItem('sound', 'on')); // chosen on an earlier visit
+  await page.goto('/en/achievements.html');
+  await expect(soundSwitch(page)).toHaveText(texts.en.site.soundOff); // still on
+
+  await scrollToBottom(page);
+  await page.waitForTimeout(300);
+  expect(await soundOf(page)).toEqual([]);
+  expect(await page.evaluate(() => sessionStorage.getItem('melodyStep')), 'the melody has not moved on').toBeNull();
+
+  // The first press plays the first step of the melody, and only that: nothing had piled up.
+  await page.locator('#rating summary').click();
+  await expect.poll(async () => (await soundOf(page)).length).toBeGreaterThan(0);
+  await page.waitForTimeout(300);
+  expect(await stepsHeard(page)).toBe(1);
+});
+
 test('AC-19 switching sound off silences the site at once, and the choice is remembered', async ({ page }) => {
   await page.goto('/en/contact.html');
   await soundSwitch(page).click();

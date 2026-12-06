@@ -13,10 +13,14 @@ export const texts = Object.fromEntries(site.languages.map((lang) => [lang, read
 export const allPages = site.languages.flatMap((lang) => site.pages.map((id) => `/${lang}/${id}.html`));
 
 // Replaces the browser's sound engine with a recorder before the page's own scripts run.
-// window.__sound then lists the frequency of every note the page started, in order,
+// window.__sound then lists the frequency of every note that sounded, in order,
 // and window.__silenced counts how often the sound was cut off.
-export async function recordSound(page) {
-  await page.addInitScript(() => {
+//
+// A real browser keeps a sound engine waiting ("suspended") until the visitor has pressed
+// something on the page; notes started before that pile up and sound together afterwards.
+// With waitsForPress the recorder behaves the same way.
+export async function recordSound(page, { waitsForPress = false } = {}) {
+  await page.addInitScript((waits) => {
     window.__sound = [];
     window.__silenced = 0;
     window.__engines = 0;
@@ -36,14 +40,21 @@ export async function recordSound(page) {
     }
     class Oscillator extends Part {
       frequency = new Setting();
+      constructor(engine) {
+        super();
+        this.engine = engine;
+      }
       start() {
-        window.__sound.push(Math.round(this.frequency.value));
+        this.engine.sound(Math.round(this.frequency.value));
       }
       stop() {}
     }
+    let pressed = false; // becomes true at the first real press on the page
+    window.addEventListener('click', (event) => (pressed ||= event.isTrusted), true);
     window.AudioContext = class {
       currentTime = 0;
-      state = 'running';
+      state = waits && !pressed ? 'suspended' : 'running';
+      waiting = []; // notes started while suspended
       destination = new Part();
       constructor() {
         window.__engines += 1;
@@ -52,11 +63,19 @@ export async function recordSound(page) {
         return new Volume();
       }
       createOscillator() {
-        return new Oscillator();
+        return new Oscillator(this);
       }
-      resume() {}
+      sound(frequency) {
+        if (this.state === 'running') window.__sound.push(frequency);
+        else this.waiting.push(frequency);
+      }
+      resume() {
+        if (waits && !pressed) return;
+        this.state = 'running';
+        window.__sound.push(...this.waiting.splice(0));
+      }
     };
-  });
+  }, waitsForPress);
 }
 
 export const soundOf = (page) => page.evaluate(() => window.__sound);
