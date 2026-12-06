@@ -1,0 +1,52 @@
+# Launch record
+
+Where the site is published, what was checked on the public address, and what the free hosting limits.
+
+## 1. Publication
+
+| | |
+|---|---|
+| Public address | <https://24b032134.42web.io> |
+| Host | InfinityFree, free plan |
+| Uploaded | 6 December 2026, by me. The upload is the contents of `dist/` placed in `/htdocs` |
+| Built from commit | `1b5deb1` |
+| Source | <https://github.com/KKanich/personal-website> |
+| Release tag | Not set yet |
+
+## 2. First check of the public address
+
+6 December 2026, 19:48 to 19:51, in a Chromium browser on my laptop.
+
+| Check | Result | What was seen |
+|---|---|---|
+| `http://` arrives on `https://` | Passed | `http://24b032134.42web.io/` ended on `https://24b032134.42web.io/en/index.html`; the page loaded without a certificate error |
+| The server sends my security headers | Passed | Content-Security-Policy with `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` and Permissions-Policy arrive on pages, styles, scripts and data, with the values written in `.htaccess` |
+| An unknown address shows my error page | Passed | Status 404 and the page "Page not found — Rating Sonata" |
+| The host adds nothing to my pages | Passed for six files | Start page, English home page, error page, style sheet, `main.js` and `melody.json` have the same length as the files in `dist/`; the only script element in the pages is my own |
+| Folder addresses do not list files | Not finished | `/assets/` and `/assets/js/` answer with a redirect and no list; where the redirect leads was not followed |
+| All three languages are there | **Failed** | Every address under `/kk/` and `/ru/` answered with my error page. Only the English pages were on the server: the folders `kk` and `ru` had not arrived |
+| Browser tests against the public address | Stopped | See below |
+
+**The test run.** The browser tests were started against the public address three at a time. The
+English tests that ran passed (AC-01, AC-02). The Kazakh and Russian tests failed, each with "404"
+where the name was expected, which is how the missing folders were found. After about a minute the
+host answered every request with `429 Too Many Requests - Scanner activity detected` and a waiting
+time of 59 minutes, and the run was stopped. It gives no result for the other criteria.
+
+What changed because of it: against the public address the tests now run one at a time, in one
+browser, and stop at the third failure (`playwright.config.js`). The release procedure says to look
+at one page in each language by hand before any automated run.
+
+## 3. Hosting limitations observed
+
+| Limitation | Effect on the site |
+|---|---|
+| Browser check on the first visit: the host sets the cookie `__test` with a script and adds `?i=1` to the address once | A visitor without JavaScript does not get past it. Programs that are not browsers get no page, so the site cannot be checked with command-line tools. The privacy statement names the cookie |
+| Many quick requests, above all for addresses that do not exist, are taken for a scan: `429 Too Many Requests`, then about an hour of refusal for that computer | Automated tests must be slow and few. A normal visitor is not affected |
+| The host sends pages, styles and scripts with a cache lifetime of 30 days (`Cache-Control: max-age=2592000`) | After an update, a visitor who was on the site before may see the old version until they reload the page |
+
+## 4. Still to do
+
+- Upload the folders `kk` and `ru`, then repeat section 2 completely.
+- Screenshots of the public site on laptop and phone.
+- The release tag and the final commit id.
