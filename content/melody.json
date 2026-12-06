@@ -1,0 +1,62 @@
+{
+  "title": "Clair de lune (Suite bergamasque, third movement), bars 1-8",
+  "composer": "Claude Debussy (1862-1918)",
+  "source": "Mutopia Project edition Mutopia-2010/12/21-1778, typeset by Keith OHara from E. Fromont (1905). Public domain.",
+  "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778",
+  "howToRead": "Each step lists the notes that start sounding at the same moment. 'at' is the position inside the 9/8 bar, counted in eighth notes from 0. Notes tied over from an earlier step are not repeated.",
+  "steps": [
+    { "bar": 1, "at": 1, "notes": ["F4", "Ab4"] },
+    { "bar": 1, "at": 2, "notes": ["F5", "Ab5"] },
+    { "bar": 1, "at": 6, "notes": ["Db5", "F5"] },
+
+    { "bar": 2, "at": 0, "notes": ["Gb4", "Bbb4"] },
+    { "bar": 2, "at": 1, "notes": ["C5", "Eb5"] },
+    { "bar": 2, "at": 2, "notes": ["Db5", "F5"] },
+    { "bar": 2, "at": 3, "notes": ["C5", "Eb5"] },
+
+    { "bar": 3, "at": 0, "notes": ["F4", "Ab4"] },
+    { "bar": 3, "at": 1, "notes": ["Bb4", "Db5"] },
+    { "bar": 3, "at": 2, "notes": ["C5", "Eb5"] },
+    { "bar": 3, "at": 3, "notes": ["Bb4", "Db5"] },
+    { "bar": 3, "at": 4.5, "notes": ["F5"] },
+    { "bar": 3, "at": 7.5, "notes": ["Db5"] },
+
+    { "bar": 4, "at": 0, "notes": ["Eb4", "Gb4"] },
+    { "bar": 4, "at": 1, "notes": ["Ab4", "C5"] },
+    { "bar": 4, "at": 2, "notes": ["Bb4", "Db5"] },
+    { "bar": 4, "at": 3, "notes": ["Ab4", "C5"] },
+
+    { "bar": 5, "at": 0, "notes": ["Db4", "Eb4", "Gb4"] },
+    { "bar": 5, "at": 1, "notes": ["Bb4"] },
+    { "bar": 5, "at": 2, "notes": ["C5"] },
+    { "bar": 5, "at": 3, "notes": ["Bb4"] },
+    { "bar": 5, "at": 4, "notes": ["Eb5"] },
+    { "bar": 5, "at": 5, "notes": ["Bb4"] },
+    { "bar": 5, "at": 6, "notes": ["C4", "Eb4", "Gb4", "Ab4"] },
+    { "bar": 5, "at": 7, "notes": ["Bb4"] },
+    { "bar": 5, "at": 8, "notes": ["Ab4"] },
+
+    { "bar": 6, "at": 0, "notes": ["Bb3", "Db4", "Eb4"] },
+    { "bar": 6, "at": 1, "notes": ["Gb4"] },
+    { "bar": 6, "at": 2, "notes": ["Ab4"] },
+    { "bar": 6, "at": 3, "notes": ["Gb4"] },
+    { "bar": 6, "at": 6, "notes": ["A3", "C4", "Eb4", "F4"] },
+
+    { "bar": 7, "at": 0, "notes": ["Ab3", "Bb3", "Db4"] },
+    { "bar": 7, "at": 1, "notes": ["F4"] },
+    { "bar": 7, "at": 2, "notes": ["Gb4"] },
+    { "bar": 7, "at": 3, "notes": ["F4"] },
+    { "bar": 7, "at": 4, "notes": ["Bb4"] },
+    { "bar": 7, "at": 5, "notes": ["F4"] },
+    { "bar": 7, "at": 6, "notes": ["Gb3", "Eb4"] },
+    { "bar": 7, "at": 7, "notes": ["F4"] },
+    { "bar": 7, "at": 8, "notes": ["Eb4"] },
+
+    { "bar": 8, "at": 0, "notes": ["F3", "Ab3", "Bb3"] },
+    { "bar": 8, "at": 1, "notes": ["Db4"] },
+    { "bar": 8, "at": 2, "notes": ["Eb4"] },
+    { "bar": 8, "at": 3, "notes": ["Db4"] },
+    { "bar": 8, "at": 6, "notes": ["Eb3", "Gb3", "Ab3", "C4"] },
+    { "bar": 8, "at": 7.5, "notes": ["Ab2"] }
+  ]
+}

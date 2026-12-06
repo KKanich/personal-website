@@ -22,7 +22,7 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 | Path | Purpose |
 |---|---|
 | `content/{kk,ru,en}.json` | All visible text, one file per language. Same keys in all three. |
-| `content/site.json`, `content/rating.json` | Language-neutral data: page list, links, contest history snapshot. |
+| `content/site.json`, `content/rating.json`, `content/melody.json` | Language-neutral data: page list, links, contest history snapshot, melody note groups. |
 | `src/templates/` | Page templates as plain JS functions that return HTML strings. |
 | `src/assets/css/`, `src/assets/js/` | Styles and browser scripts (ES modules). |
 | `src/static/` | Files copied as-is to the site root (`.htaccess`, icons). |

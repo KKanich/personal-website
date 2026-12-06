@@ -36,7 +36,7 @@ Status per language: `–` not written, `draft` written and awaiting my review, 
 | Item | Used for | Source | Owner and licence |
 |---|---|---|---|
 | Rating history of the Codeforces account `Kanich` | Chart and rating melody | Codeforces public API, saved once as a dated snapshot in the repository | Public data about my own account |
-| *Clair de lune* by Claude Debussy | Notes played while browsing | Note sequence transcribed by me from the score | The composition is in the public domain (published 1905, composer died 1918). No recording is used; the browser synthesises the sound |
+| *Clair de lune* by Claude Debussy, bars 1–8 | Notes played while browsing | Note groups read from the Mutopia Project edition `Mutopia-2010/12/21-1778` (typeset by Keith OHara from the E. Fromont 1905 print), stored in `content/melody.json` | The composition is in the public domain (published 1905, composer died 1918) and the typesetter placed this edition in the public domain. No recording is used; the browser synthesises the sound. I check the result by ear before release |
 | Photo of me | Home page | Not provided yet | Mine. Added only if I supply one, with the photographer recorded here |
 | Icons | — | None planned. Any icon will be drawn by me as inline SVG | — |
 | Fonts | All pages | Fonts already on the visitor's device | Nothing is distributed |
