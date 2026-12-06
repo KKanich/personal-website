@@ -9,9 +9,10 @@ Where the site is published, what was checked on the public address, and what th
 | Public address | <https://24b032134.42web.io> |
 | Host | InfinityFree, free plan |
 | Uploaded | 6 December 2026, by me. The upload is the contents of `dist/` placed in `/htdocs` |
-| Built from commit | `1b5deb1` |
+| Built from commit | First upload: `1b5deb1`. I uploaded the whole of `dist/` again later the same evening |
 | Source | <https://github.com/KKanich/personal-website> |
-| Release tag | Not set yet |
+| Release tag | `v1.0.0`, on the last commit of 6 December 2026. The commit id is in `04_Demo.txt` |
+| Launch date | 6 December 2026 |
 
 ## 2. First check of the public address
 
@@ -37,6 +38,16 @@ What changed because of it: against the public address the tests now run one at 
 browser, and stop at the third failure (`playwright.config.js`). The release procedure says to look
 at one page in each language by hand before any automated run.
 
+**Second look, 6 December 2026, 23:12.** By hand, in the same browser, five addresses and no
+automated run:
+
+| Check | Result | What was seen |
+|---|---|---|
+| All three languages are there | Passed | `/kk/education.html`, `/ru/education.html` and `/en/education.html` answered with status 200, each with its own `html lang` and its own text |
+| The start page is there | Passed | `/` answered with status 200 and its three language links |
+| The server has the final build | **Failed** | The header still showed the old name "Rating Sonata", and `lang.js` on the server still chose the language from the browser setting. The final commit names the site "Kanich Website" and makes the start page wait (AC-05) |
+| Browser tests against the public address | Not repeated | A complete run only makes sense on the final build |
+
 ## 3. Hosting limitations observed
 
 | Limitation | Effect on the site |
@@ -47,8 +58,10 @@ at one page in each language by hand before any automated run.
 
 ## 4. Still to do
 
-- Upload the whole of `dist/` again, then repeat section 2 completely. Besides the two missing
-  folders, texts changed after the first upload (review findings 4, 9 and 11), so the files that
-  are on the server are no longer the current ones.
-- Screenshots of the public site on laptop and phone.
-- The release tag and the final commit id.
+Open at the time of submission:
+
+- Upload the final build (the whole of `dist/`), then repeat section 2 completely, with the browser
+  tests one at a time.
+- Find out where the redirect of the folder addresses leads.
+- Screenshots of the public site on laptop and phone. The screenshots in
+  [screenshots/](screenshots/) show the first version on my laptop.

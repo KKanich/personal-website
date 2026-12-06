@@ -34,6 +34,16 @@ These follow from the acceptance criteria and hold for every page.
 | The rating chart takes the full width of the text column; its data table follows it | AC-16 |
 | Footer: GitHub link and a link to the privacy statement | AC-15 |
 
+### Wireframes
+
+Low-fidelity wireframes of the home page for a laptop and for a phone. They show placement only, no
+style. They were drawn on 6 December 2026 from the constraints above, after the prototype, so they
+record the layout more than they guided it. Sources are the SVG files in [wireframes/](wireframes/).
+
+![Wireframe of the home page on a laptop](wireframes/desktop.png)
+
+![Wireframe of the home page on a phone](wireframes/mobile.png)
+
 ## 3. Style rules
 
 AC-27 is checked against these rules.
@@ -169,7 +179,7 @@ in the testing document.
 | D-04 | Sound is synthesised in the browser | Recorded piano samples or an audio file | Nothing to download (NFR-06); no recording whose rights I would need; notes can be played one step at a time (FR-08) | It sounds like a simple synthesiser, not like a real piano |
 | D-05 | The chart is SVG written by my own build code | A chart library | No dependency; a short function I can explain; a text alternative comes with it (AC-16) | No zooming or tooltips |
 | D-06 | While scrolling, a group of notes plays for every 120 px scrolled down | Elements of the page as set points: headings, table rows and list items (the first version) | The same amount of scrolling gives the same amount of music on every page; the distance is one number I can tune; the counting is a small function with unit tests (AC-19) | A note no longer falls exactly on a heading or a table row |
-| D-07 | On a first visit the start page waits for the visitor to choose a language | The browser's language decides, with Kazakh as the fallback (the version first uploaded) | On the public site the start page showed its three links for a moment and then opened English before I had pressed anything. A page that offers a choice should not take it away; a browser set to English does not mean the visitor wants English (AC-05) | One more press on the first visit; a returning visitor still sees the start page for a moment before the saved language opens |
+| D-07 | On a first visit the start page waits for the visitor to choose a language | The browser's language decides, with Kazakh as the fallback (the version first uploaded) | The start page showed its three links for a moment and then opened English before I had pressed anything. A page that offers a choice should not take it away; a browser set to English does not mean the visitor wants English (AC-05) | One more press on the first visit; a returning visitor still sees the start page for a moment before the saved language opens |
 
 ## 9. Hosting constraints
 

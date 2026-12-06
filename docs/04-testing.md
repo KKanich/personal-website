@@ -110,3 +110,6 @@ these five tasks, with no other explanation, and I watch without helping:
 
 For each task I note whether it was finished without help, roughly how long it took, and what the
 tester said or hesitated over. Problems become entries in section 5 with their fix.
+
+**State on 6 December 2026, 23:30:** this test was not carried out before the deadline, so there is
+no result to record. The nine manual checks of section 7 are recorded as not run for the same reason.

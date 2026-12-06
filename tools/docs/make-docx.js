@@ -9,7 +9,7 @@
 // The Word files are where the final editing happens, and the PDFs are exported from Word.
 // So this script never overwrites a Word file that exists, unless it is called with --force.
 //
-// Usage: node tools/docs/make-docx.js [--force]
+// Usage: node tools/docs/make-docx.js [--force] [--to <folder>]
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
@@ -47,7 +47,7 @@ const BOOKS = [
     output: 'deliverables/03_AI_Evidence.docx',
     title: 'Kanich Website',
     subtitle: 'Evidence of work with the AI assistant. TSIS #01, Software Engineering',
-    chapters: markdownIn('docs/ai-evidence'),
+    chapters: ['docs/06-ai-workflow.md', ...markdownIn('docs/ai-evidence')],
   },
 ];
 
@@ -105,9 +105,12 @@ function fixLinks(text, folder) {
 }
 
 const force = process.argv.includes('--force');
+// "--to <folder>" writes the Word files into another folder, so files open in Word are left alone.
+const toFolder = process.argv.includes('--to') ? process.argv[process.argv.indexOf('--to') + 1] : null;
 let failed = false;
 
-for (const book of BOOKS) {
+for (const original of BOOKS) {
+  const book = toFolder ? { ...original, output: path.posix.join(toFolder, path.posix.basename(original.output)) } : original;
   if (existsSync(book.output) && !force) {
     console.log(`${book.output}: exists, left as it is (use --force to build it again)`);
     continue;
