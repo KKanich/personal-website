@@ -2,7 +2,7 @@
 
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -272,12 +272,14 @@ test('AC-21 the server settings redirect to HTTPS, hide folder listings and name
 });
 
 test('AC-25 every page with its styles and scripts stays under 1 MiB', async () => {
-  const size = async (file) => (await stat(path.join(out, file))).size;
   for (const { file, html } of await everyFile()) {
+    // main.js imports the other scripts and the melody is fetched later,
+    // so the page is weighed together with everything in assets/.
     let total = Buffer.byteLength(html);
-    for (const [, asset] of html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)) total += await size(asset);
-    // main.js imports the other scripts; count the whole script folder to stay on the safe side
-    for (const script of ['lang.js', 'form.js']) total += await size(`assets/js/${script}`);
+    for (const asset of await readdir(path.join(out, 'assets'), { recursive: true })) {
+      const info = await stat(path.join(out, 'assets', asset));
+      if (info.isFile()) total += info.size;
+    }
     assert.ok(total < 1024 * 1024, `${file} weighs ${total} bytes`);
   }
 });
@@ -298,4 +300,22 @@ test('AC-17 the chart carries the ratings and a Play button that waits for the s
       );
     }
   }
+});
+
+test('AC-18 every page has the sound switch, hidden until the script runs, and nothing that plays by itself', async () => {
+  for (const { lang, file, html } of await everyPage()) {
+    const t = texts[lang].site;
+    assert.ok(
+      html.includes(`<button type="button" class="sound" data-sound data-off="${escaped(t.soundOff)}" hidden>${escaped(t.soundOn)}</button>`),
+      `${file}: sound switch`,
+    );
+    assert.ok(!/<audio|<video|autoplay/i.test(html), `${file} has something that could play by itself`);
+  }
+});
+
+test('AC-19 the melody is part of the built site', async () => {
+  const built = await readJson(path.join(out, 'assets', 'data', 'melody.json'));
+  const source = await readJson(path.join(contentDir, 'melody.json'));
+  assert.deepEqual(built.steps, source.steps);
+  assert.equal(built.steps.length, 46);
 });
