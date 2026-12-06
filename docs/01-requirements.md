@@ -52,15 +52,12 @@ interests** behind them, not only a list of results (A3).
 
 | ID | Risk | Likelihood | Impact | Response |
 |---|---|---|---|---|
-| R-01 | The whole project is done in one day; a late problem leaves no time to fix it | High | High | Fixed order of work, must-have items first, a cut list for optional features |
-| R-02 | Deployment fails or the new subdomain is not reachable in time | Medium | High | Create the hosting account early, upload a first version in iteration 1, not at the end |
-| R-03 | Kazakh or Russian text is wrong or reads like machine translation | Medium | Medium | I review every Kazakh and Russian line myself before release |
-| R-04 | The site ends up with thin content | Medium | High | Every section is written from concrete facts in the owner brief |
-| R-05 | The design looks generic and machine-made | Medium | Medium | My own wireframe and a short list of style rules, checked before launch |
-| R-06 | Generated text exaggerates or invents achievements | Medium | High | Every statement must trace to the owner brief; I read all text before release |
-| R-07 | Sound annoys visitors or is blocked by the browser | Medium | Low | Sound is off until the visitor switches it on and can be stopped at once |
-| R-08 | Only I test the site | Medium | Medium | One more person tests the live site remotely with a short task list |
-| R-09 | The hosting provider's browser check blocks automated tools | High | Low | Deployed checks run in a real browser; recorded as a hosting limitation |
+| R-01 | Kazakh or Russian text is wrong or reads like machine translation | Medium | Medium | I review every Kazakh and Russian line myself before release |
+| R-02 | The site ends up with thin content | Medium | High | Every section is written from concrete facts in the owner brief |
+| R-03 | The design looks generic and machine-made | Medium | Medium | My own wireframe and a short list of style rules, checked before launch |
+| R-04 | Generated text exaggerates or invents achievements | Medium | High | Every statement must trace to the owner brief; I read all text before release |
+| R-05 | Sound annoys visitors or is blocked by the browser | Medium | Low | Sound is off until the visitor switches it on and can be stopped at once |
+| R-06 | The hosting provider's browser check blocks automated tools | High | Low | Deployed checks run in a real browser; recorded as a hosting limitation |
 
 R-02, R-04 and R-05 are the outcomes I would call a failure even if every page exists (A10).
 
