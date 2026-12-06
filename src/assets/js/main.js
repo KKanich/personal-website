@@ -10,10 +10,12 @@ for (const link of document.querySelectorAll('a[data-lang]')) {
   link.addEventListener('click', () => rememberLanguage(link.dataset.lang));
 }
 
-// 2. Start page: open the saved language, or the browser's language, or Kazakh.
+// 2. Start page: open the language chosen on an earlier visit. On a first visit nothing is
+//    chosen for the visitor: the page stays and shows its three language links.
 //    replace() keeps the start page out of the Back button's history.
 if (document.documentElement.hasAttribute('data-start')) {
-  location.replace(`/${pickLanguage(savedLanguage(), navigator.languages)}/index.html`);
+  const chosen = pickLanguage(savedLanguage());
+  if (chosen) location.replace(`/${chosen}/index.html`);
 }
 
 // 3. Contact form: check the input, show messages at the fields, then open the mail program.

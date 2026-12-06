@@ -1,17 +1,11 @@
 // Language choice. pickLanguage does not touch the page, so it is tested without a browser.
 
 export const LANGUAGES = ['kk', 'ru', 'en'];
-export const FALLBACK = 'kk';
 
-// Decides which language to open: a saved choice first, then the first browser language
-// the site has, then Kazakh.
-export function pickLanguage(saved, browserLanguages) {
-  if (LANGUAGES.includes(saved)) return saved;
-  for (const tag of browserLanguages ?? []) {
-    const code = String(tag).toLowerCase().split('-')[0]; // "ru-RU" becomes "ru"
-    if (LANGUAGES.includes(code)) return code;
-  }
-  return FALLBACK;
+// Decides which language the start page opens by itself: only one the visitor chose before.
+// Without a saved choice the answer is null, and the start page waits for the visitor to choose.
+export function pickLanguage(saved) {
+  return LANGUAGES.includes(saved) ? saved : null;
 }
 
 // The browser can block storage (private mode). The site then simply does not remember.

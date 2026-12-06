@@ -157,7 +157,7 @@ ${staffRule()}
 // Page id (the file name) -> the function that writes its content.
 export const pages = { index: home, education, achievements, projects, contact };
 
-// The start page at "/": three language links that work without scripts.
+// The start page at "/": three language links. A first-time visitor chooses here; they work without scripts.
 export function startPage(texts, site) {
   const fallback = texts[site.fallbackLanguage];
   const prompts = site.languages.map((code) => `<span lang="${e(code)}">${e(texts[code].start.choose)}</span>`).join(' · ');
