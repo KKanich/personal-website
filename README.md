@@ -8,7 +8,9 @@ The site is static: plain HTML, CSS and JavaScript with no runtime dependencies,
 
 ## Status
 
-Work in progress. This file is updated as each part lands.
+First version (tag `v0.1-first-output`): five pages in three languages, a start page that picks the
+language, an error page, the contact form and the rating history drawn as a score. Sound is the next
+iteration. This file is updated as each part lands.
 
 ## Requirements
 
@@ -30,6 +32,13 @@ Work in progress. This file is updated as each part lands.
 
 | Path | Contents |
 |---|---|
+| `content/` | All visible text, one file per language, and the data: page list, rating history, melody |
+| `src/templates/` | Functions that turn the content into HTML pages |
+| `src/assets/` | The stylesheet and the browser scripts |
+| `src/static/` | Files copied as they are to the site root (`.htaccess`) |
+| `tools/` | Build script, safety scan, preview server, rating snapshot |
+| `tests/unit/` | Unit tests, each named after the acceptance criterion it checks |
+| `dist/` | The built site, ready to upload. Generated, not committed |
 | `docs/` | Requirements, design, testing, security, AI workflow and launch records |
 | `AGENTS.md` | Rules and conventions for AI coding agents working in this repository |
 | `.agents/skills/` | Step-by-step procedures the agents follow (TDD, content, review, release) |

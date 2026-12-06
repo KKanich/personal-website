@@ -27,7 +27,7 @@ These follow from the acceptance criteria and hold for every page.
 
 | Constraint | Source |
 |---|---|
-| Header, in this order: skip link, site name, navigation with five items, language selector, sound switch | AC-02, AC-03, AC-12, AC-18 |
+| Top of every page, in this order: skip link, site name, language selector, navigation with five items. The sound switch joins the language selector in iteration 2 | AC-02, AC-03, AC-12, AC-18 |
 | Home page: name, introduction and language selector fit on the first screen at 375×667 and 1280×720 | AC-01 |
 | One column on a phone; nothing wider than the screen from 360 px | AC-10, NFR-01 |
 | Navigation targets at least 44 px high on a phone; the current page is marked | AC-11, FR-11 |
@@ -40,7 +40,7 @@ AC-27 is checked against these rules.
 
 | ID | Rule |
 |---|---|
-| S-01 | Three colours outside the chart: an ivory background, near-black text and one blue accent, the colour of my Codeforces rank. Text contrast is at least 4.5:1. |
+| S-01 | Three colours on the whole site, the chart included: an ivory background, near-black text and one blue accent, the colour of my Codeforces rank. Text contrast is at least 4.5:1. |
 | S-02 | Only fonts already on the visitor's device: a serif for headings, a sans-serif for text, a monospace for numbers, dates and handles. |
 | S-03 | Straight edges, like piano keys: no rounded cards, no shadows, no gradients. |
 | S-04 | The only ornament is a five-line staff rule between sections. |
@@ -48,9 +48,14 @@ AC-27 is checked against these rules.
 | S-06 | The navigation is a row of keys; the current page is the pressed, dark key. |
 | S-07 | Nothing moves when a page loads. Movement happens only while something plays, and not at all when the visitor asked for reduced motion. |
 
-Inside the chart, the horizontal bands use the Codeforces rank colours, so a competitive programmer
-reads the levels at a glance. The same levels are written as text in the data table, so colour is
-never the only carrier of meaning.
+The rating chart is drawn as a score. Each contest is one note on a five-line staff whose lines are
+the ratings 600, 900, 1200, 1500 and 1800; a bar line starts each year. The highest rating is the only
+blue note. The lowest, highest and current rating are written next to their notes, in the caption and
+in the data table, so colour is never the only carrier of meaning. On a phone the score wraps onto two
+staves, the way sheet music does, so the notes stay readable.
+
+I judged this look on a static prototype first ([prototype/](prototype/), screenshots in
+[screenshots/](screenshots/)) and only then had the pages built.
 
 ## 4. Architecture
 
@@ -95,8 +100,8 @@ attributes, and the SVG chart is coloured through the stylesheet.
   `hreflang` links to the other two languages.
 - The language selector is three ordinary links to the same file name in the other folders. A script
   only adds one thing: it saves the chosen language when a link is pressed.
-- The start page `/` runs `pickLanguage`: the saved choice wins; otherwise the first browser language
-  that is Kazakh or Russian; otherwise English. Then it replaces itself with that language's home
+- The start page `/` runs `pickLanguage`: the saved choice wins; otherwise the first of the browser's
+  languages that the site has; otherwise English. Then it replaces itself with that language's home
   page, so the Back button does not return to the start page.
 - With scripts off, the start page stays visible and shows the three links.
 
