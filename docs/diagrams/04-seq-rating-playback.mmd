@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant A as Achievements page
+  participant PL as sonata/player.js
+  participant M as sonata/mapping.js
+  participant AU as audio.js
+  participant W as Web Audio in the browser
+
+  Note over A: The chart and the data table are already in the HTML, built from rating.json. No sound yet.
+  V->>A: presses Play
+  A->>PL: click event
+  PL->>A: reads the ratings from the data table
+  PL->>M: ratingToNotes(ratings)
+  M-->>PL: one note per contest, a higher rating never gets a lower note
+  PL->>AU: start()
+  AU->>W: create or resume the AudioContext
+
+  loop for each contest in time order
+    PL->>AU: playNotes(note)
+    AU->>W: oscillator with a short fade-out
+    PL->>A: highlight the current point
+  end
+
+  alt the visitor presses Stop
+    V->>A: presses Stop
+    A->>PL: click event
+    PL->>AU: stop()
+    AU->>W: silence at once
+  else the last contest was played
+    PL->>PL: the timer ends
+  end
+  PL->>A: remove the highlight, show Play again

@@ -1,0 +1,11 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Off : first visit
+  Off --> On : visitor switches sound on
+  On --> Off : visitor switches sound off
+  On --> On : button pressed or scroll point passed / play the next note group
+
+  note right of On
+    The choice is saved and read again on the next page.
+    While the rating melody is playing, browsing notes are skipped.
+  end note

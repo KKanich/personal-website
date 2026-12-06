@@ -1,0 +1,7 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Stopped : page loaded
+  Stopped --> Playing : Play pressed
+  Playing --> Playing : timer tick / next note, highlight the next point
+  Playing --> Stopped : Stop pressed
+  Playing --> Stopped : last note played

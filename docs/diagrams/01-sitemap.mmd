@@ -1,0 +1,22 @@
+flowchart TD
+  root["/ &nbsp; Start page<br/>opens the saved or browser language,<br/>or offers three links"]
+  kk["/kk/ &nbsp; Қазақша"]
+  ru["/ru/ &nbsp; Русский"]
+  en["/en/ &nbsp; English"]
+  root --> kk
+  root --> ru
+  root --> en
+
+  subgraph pages["The same five pages in every language, each linked to the other four"]
+    direction LR
+    home["index.html<br/>Home"]
+    edu["education.html<br/>Education"]
+    ach["achievements.html<br/>Achievements,<br/>rating chart and melody"]
+    proj["projects.html<br/>Projects and plans"]
+    contact["contact.html<br/>Contact form, links,<br/>privacy statement"]
+  end
+  kk --> pages
+  ru --> pages
+  en --> pages
+
+  pages -. "unknown address" .-> notfound["/404.html &nbsp; Error page in three languages,<br/>links back to the three home pages"]

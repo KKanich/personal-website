@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant P as Page in the browser
+  participant L as lang.js
+  participant S as localStorage
+  participant H as Web host (static files)
+
+  Note over V,H: The visitor is reading /en/education.html
+  V->>P: clicks "Қазақша" in the language selector
+  P->>L: click event on the link
+  L->>S: setItem("lang", "kk")
+  Note over P,L: The link is not blocked, the browser follows it
+  P->>H: GET /kk/education.html
+  H-->>P: the same page in Kazakh, html lang="kk"
+
+  Note over V,H: Later the visitor opens the site address again
+  V->>P: opens /
+  P->>H: GET /
+  H-->>P: start page with three plain language links
+  alt scripts are on
+    P->>L: run on the start page
+    L->>S: getItem("lang")
+    S-->>L: "kk"
+    Note over L: pickLanguage(saved, browser languages) returns "kk"
+    L->>P: location.replace("/kk/index.html")
+    P->>H: GET /kk/index.html
+    H-->>P: Home page in Kazakh
+  else scripts are off
+    V->>P: follows one of the three links
+    P->>H: GET /kk/index.html
+    H-->>P: Home page in the chosen language
+  end

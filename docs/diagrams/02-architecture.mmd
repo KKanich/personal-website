@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph repo["Repository: my computer, backed up on GitHub"]
+    direction TB
+    content["content/<br/>kk.json, ru.json, en.json<br/>site, rating and melody data"]
+    templates["src/templates/<br/>page templates"]
+    assets["src/assets/<br/>CSS and browser scripts"]
+    static["src/static/<br/>.htaccess"]
+    tests["tests/<br/>unit and browser tests"]
+  end
+
+  build["tools/build.js<br/>Node script, run by me"]
+  dist["dist/<br/>15 pages, start page,<br/>error page, assets"]
+  host["InfinityFree<br/>htdocs, static files, HTTPS"]
+  browser["Visitor's browser<br/>HTML, CSS, ES modules,<br/>localStorage, Web Audio"]
+  mail(["Visitor's mail program"])
+
+  content --> build
+  templates --> build
+  assets --> build
+  static --> build
+  build --> dist
+  tests -. "check" .-> dist
+  dist -- "uploaded by me" --> host
+  host -- "HTTPS" --> browser
+  browser -. "mailto link" .-> mail
