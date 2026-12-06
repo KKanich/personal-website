@@ -39,6 +39,7 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 | Command | What it does |
 |---|---|
 | `npm test` | Runs all unit tests with the Node test runner. |
+| `npm run test:e2e` | Builds the site and runs the browser tests in `tests/e2e/` (Playwright, installed Edge and Chrome). |
 | `npm run build` | Builds the site from `content/` and `src/` into `dist/`. Stops if a text is missing in one language. |
 | `npm run safety` | Scans the project for secrets, phone numbers, grades, addresses and unfinished text. Also runs inside `npm test`. |
 | `npm run diagrams` | Renders `docs/diagrams/*.mmd` (Mermaid source) to PNG files next to them. |
