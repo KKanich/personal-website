@@ -1,6 +1,6 @@
 ---
 name: tdd-cycle
-description: Red-green-refactor procedure for this repository. Use before adding or changing any behaviour in tools/ or src/assets/js/, so that a failing node:test named after its acceptance criterion exists before the code does.
+description: Red-green-refactor procedure for this repository. Use before adding or changing any behaviour in tools/ (except the document glue in tools/docs/) or src/assets/js/, so that a failing node:test named after its acceptance criterion exists before the code does.
 ---
 
 # TDD cycle

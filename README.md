@@ -18,7 +18,9 @@ Work in progress. This file is updated as each part lands.
 
 | Command | What it does |
 |---|---|
+| `npm install` | Installs the development tools (Playwright, axe-core, Mermaid) |
 | `npm test` | Runs the unit tests |
+| `npm run diagrams` | Renders the Mermaid diagram sources in `docs/diagrams/` to PNG |
 
 ## Where things are
 

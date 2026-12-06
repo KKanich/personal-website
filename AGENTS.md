@@ -26,7 +26,8 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 | `src/templates/` | Page templates as plain JS functions that return HTML strings. |
 | `src/assets/css/`, `src/assets/js/` | Styles and browser scripts (ES modules). |
 | `src/static/` | Files copied as-is to the site root (`.htaccess`, icons). |
-| `tools/` | Node scripts: build, safety scan, traceability, document export. |
+| `tools/` | Node scripts for the site: build, safety scan, traceability. |
+| `tools/docs/` | Document tooling: diagram rendering, Word export. Glue around external programs. |
 | `tests/unit/` | `node:test` unit tests. |
 | `tests/e2e/` | Playwright browser tests. |
 | `docs/` | Requirements, design, testing, security, AI workflow, launch records. |
@@ -38,6 +39,7 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 | Command | What it does |
 |---|---|
 | `npm test` | Runs all unit tests with the Node test runner. |
+| `npm run diagrams` | Renders `docs/diagrams/*.mmd` (Mermaid source) to PNG files next to them. |
 
 New commands are added to this table in the same commit that adds the script.
 
@@ -60,6 +62,9 @@ New commands are added to this table in the same commit that adds the script.
   for example `test(sonata): AC-07 failing test for rating-to-note mapping`.
 
 ## Workflow: test first
+
+This applies to site behaviour and build logic. Scripts in `tools/docs/` only drive external programs
+(a browser, pandoc) and are verified by running them and inspecting the output.
 
 1. Pick the acceptance criterion (`AC-nn`) the change serves. If none exists, stop and ask the owner.
 2. Write a failing test whose name starts with the ID, for example `AC-07 maps the lowest rating to the lowest note`.
