@@ -10,6 +10,7 @@
   "scripts": {
     "test": "node --test",
     "test:e2e": "npm run build && playwright test",
+    "trace": "node tools/docs/traceability.js",
     "build": "node tools/build.js",
     "safety": "node tools/check-safety.js",
     "serve": "node tools/serve.js",

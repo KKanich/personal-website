@@ -24,6 +24,7 @@ first version without sound. Not uploaded yet; this file is updated as each part
 | `npm install` | Installs the development tools (Playwright, axe-core, Mermaid) |
 | `npm test` | Runs the unit tests |
 | `npm run test:e2e` | Builds the site and runs the browser tests (Playwright with the installed Edge and Chrome) |
+| `npm run trace` | Writes `docs/traceability.md`: each acceptance criterion with its tests and results |
 | `npm run build` | Builds the site from `content/` and `src/` into `dist/` |
 | `npm run safety` | Scans the project for secrets, phone numbers, grades, addresses and unfinished text |
 | `npm run diagrams` | Renders the Mermaid diagram sources in `docs/diagrams/` to PNG |

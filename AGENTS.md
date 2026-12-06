@@ -26,8 +26,8 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 | `src/templates/` | Page templates as plain JS functions that return HTML strings. |
 | `src/assets/css/`, `src/assets/js/` | Styles and browser scripts (ES modules). |
 | `src/static/` | Files copied as-is to the site root (`.htaccess`, icons). |
-| `tools/` | Node scripts for the site: build, safety scan, traceability. |
-| `tools/docs/` | Document tooling: diagram rendering, Word export. Glue around external programs. |
+| `tools/` | Node scripts for the site: build, safety scan, preview server, rating snapshot. |
+| `tools/docs/` | Document tooling: diagram rendering, traceability table, Word export. Glue around external programs and reports. |
 | `tests/unit/` | `node:test` unit tests. |
 | `tests/e2e/` | Playwright browser tests. |
 | `docs/` | Requirements, design, testing, security, AI workflow, launch records. |
@@ -40,6 +40,7 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 |---|---|
 | `npm test` | Runs all unit tests with the Node test runner. |
 | `npm run test:e2e` | Builds the site and runs the browser tests in `tests/e2e/` (Playwright, installed Edge and Chrome). |
+| `npm run trace` | Runs the unit tests, reads the last browser-test report and `docs/manual-checks.json`, and writes `docs/traceability.md`. |
 | `npm run build` | Builds the site from `content/` and `src/` into `dist/`. Stops if a text is missing in one language. |
 | `npm run safety` | Scans the project for secrets, phone numbers, grades, addresses and unfinished text. Also runs inside `npm test`. |
 | `npm run diagrams` | Renders `docs/diagrams/*.mmd` (Mermaid source) to PNG files next to them. |
