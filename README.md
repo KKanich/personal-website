@@ -22,6 +22,7 @@ Work in progress. This file is updated as each part lands.
 | `npm test` | Runs the unit tests |
 | `npm run diagrams` | Renders the Mermaid diagram sources in `docs/diagrams/` to PNG |
 | `npm run serve -- <folder>` | Serves a folder (default `dist`) at `http://localhost:4173` for local preview |
+| `npm run rating` | Saves the public Codeforces rating history to `content/rating.json` (needs internet, run by hand) |
 
 ## Where things are
 
