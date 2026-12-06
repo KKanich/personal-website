@@ -2,6 +2,7 @@
 
 import { test, expect } from '@playwright/test';
 import { site, texts, melody, recordSound, soundOf, hertz, scrollToBottom } from './helpers.js';
+import { STEP_PX } from '../../src/assets/js/scroll-points.js'; // the distance between two set points
 
 const soundSwitch = (page) => page.locator('button[data-sound]');
 const sendButton = (page) => page.getByRole('button', { name: texts.en.contact.send });
@@ -61,6 +62,27 @@ test('AC-19 with sound on, scrolling past the set points plays the melody in ord
   await expect.poll(() => stepsHeard(page)).toBe(1);
   await scrollToBottom(page);
   await expect.poll(() => stepsHeard(page)).toBeGreaterThanOrEqual(4);
+});
+
+test('AC-19 a set point is a distance scrolled, not an element: each one plays once, also on the way back', async ({ page }) => {
+  const scrollTo = async (y) => {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(150);
+  };
+  await page.goto('/en/achievements.html');
+  await soundSwitch(page).click();
+  await expect.poll(() => stepsHeard(page)).toBe(1);
+
+  await scrollTo(STEP_PX - 10); // not yet at the first set point
+  expect(await stepsHeard(page)).toBe(1);
+  await scrollTo(STEP_PX);
+  await expect.poll(() => stepsHeard(page)).toBe(2);
+  await scrollTo(2 * STEP_PX + 5);
+  await expect.poll(() => stepsHeard(page)).toBe(3);
+
+  await scrollTo(0); // back to the top and down again: these points have already played
+  await scrollTo(2 * STEP_PX + 5);
+  expect(await stepsHeard(page)).toBe(3);
 });
 
 test('AC-19 the choice and the place in the melody are kept on the next page, and nothing plays by itself', async ({ page }) => {
