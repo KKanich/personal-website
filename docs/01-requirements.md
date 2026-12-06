@@ -5,7 +5,8 @@ The answers in [00-owner-brief.md](00-owner-brief.md) are the source of this doc
 columns point to the brief answer (A1…, B1…) or to the assignment brief.
 
 IDs are stable: `FR` functional requirement, `NFR` non-functional requirement, `US` user story,
-`AC` acceptance criterion, `B` backlog item, `R` risk. An ID is never reused or renumbered.
+`AC` acceptance criterion, `B` backlog item, `R` risk. From the baseline approved at checkpoint 1,
+an ID is never reused or renumbered.
 
 ## 1. Audience and goals
 
@@ -59,7 +60,8 @@ interests** behind them, not only a list of results (A3).
 | R-05 | Sound annoys visitors or is blocked by the browser | Medium | Low | Sound is off until the visitor switches it on and can be stopped at once |
 | R-06 | The hosting provider's browser check blocks automated tools | High | Low | Deployed checks run in a real browser; recorded as a hosting limitation |
 
-R-02, R-04 and R-05 are the outcomes I would call a failure even if every page exists (A10).
+R-02 and R-03 are outcomes I would call a failure even if every page exists. The third one I named,
+an unsuccessful deployment, is handled by uploading a first version in iteration 1 instead of at the end (A10).
 
 ## 4. Functional requirements
 
@@ -237,3 +239,4 @@ the checkpoint happens.
 
 | Checkpoint | Time | What I reviewed | What changed afterwards |
 |---|---|---|---|
+| 1 — Requirements | 11:25 | Scope, exclusions, public and private content, stories, criteria, backlog | I reduced the risk list from nine to six: the one-day schedule, deployment and single-tester risks were removed and the rest renumbered R-01 to R-06. Requirements, stories, criteria and backlog stayed as they were and form the baseline. |

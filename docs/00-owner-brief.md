@@ -132,7 +132,7 @@ If you have none, list contest results instead: date, contest, place or rating.
 
 **C1. InfinityFree address** (for example `https://yourname.freedev.app`):
 
-> later
+> https://24b032134.42web.io
 
 **C2. GitHub repository address:**
 
