@@ -21,6 +21,7 @@ Work in progress. This file is updated as each part lands.
 | `npm install` | Installs the development tools (Playwright, axe-core, Mermaid) |
 | `npm test` | Runs the unit tests |
 | `npm run build` | Builds the site from `content/` and `src/` into `dist/` |
+| `npm run safety` | Scans the project for secrets, phone numbers, grades, addresses and unfinished text |
 | `npm run diagrams` | Renders the Mermaid diagram sources in `docs/diagrams/` to PNG |
 | `npm run serve -- <folder>` | Serves a folder (default `dist`) at `http://localhost:4173` for local preview |
 | `npm run rating` | Saves the public Codeforces rating history to `content/rating.json` (needs internet, run by hand) |
