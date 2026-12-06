@@ -22,7 +22,7 @@ const EVERYWHERE = [
 const SITE_FOLDERS = ['content', 'src', 'dist'];
 const SITE_ONLY = [
   { rule: 'unfinished text', pattern: /\b(lorem ipsum|todo|fixme|tbd|xxx)\b/i },
-  { rule: 'grade', pattern: /\bGPA\b/i },
+  { rule: 'grade', pattern: /\bGPA\b|grade point|средн\S* балл|орташа бал/i },
   { rule: 'home address', pattern: /(улица|ул\.|көшесі|микрорайон|\bstreet\b|\bapartment\b)/i },
 ];
 
