@@ -37,7 +37,7 @@ Status per language: `–` not written, `draft` written and awaiting my review, 
 |---|---|---|---|
 | Rating history of the Codeforces account `Kanich` | Chart and rating melody | Codeforces public API, saved once as a dated snapshot in the repository | Public data about my own account |
 | *Clair de lune* by Claude Debussy, bars 1–8 | Notes played while browsing | Note groups read from the Mutopia Project edition `Mutopia-2010/12/21-1778` (typeset by Keith OHara from the E. Fromont 1905 print), stored in `content/melody.json` | The composition is in the public domain (published 1905, composer died 1918) and the typesetter placed this edition in the public domain. No recording is used; the browser synthesises the sound. I check the result by ear before release |
-| Photo of me | Home page | Not provided yet | Mine. Added only if I supply one, with the photographer recorded here |
+| Photo of me | Home page | A file I put in place myself: `src/assets/img/kanat.jpg` on my laptop, `/assets/img/kanat.jpg` on the server. It is not in the repository, and without the file the page shows no picture | Mine. I record here who took it when the photo is in place |
 | Icons | — | None planned. Any icon will be drawn by me as inline SVG | — |
 | Fonts | All pages | Fonts already on the visitor's device | Nothing is distributed |
 | Google Advanced Data Analytics certificate | Mentioned by name | B7 | Named only; no scan and no certificate number is published |
@@ -64,7 +64,7 @@ Status per language: `–` not written, `draft` written and awaiting my review, 
 | The part of that address before the @ | Public | It reaches the visitor's mail program and is carried in the Contact page. Looked at again after the agent review (finding 6) and kept |
 | Name of the subdomain in the site address, `24b032134` | Public | The address the site is hosted under. Looked at again after the agent review (finding 6) and kept |
 | GitHub profile | Public | B12 |
-| Photo | Omitted for now | Becomes public only if I add one |
+| Photo | Public on the home page, once I upload it | I decided on 6 December 2026 to show one. I upload the file myself; it is not in the repository and was not given to the AI assistant |
 | Personal email, phone number, messenger accounts | Private | Not published |
 | Home address, date of birth, document numbers | Omitted | Never published |
 | Grades and GPA | Omitted | Subjects are listed without grades |
@@ -81,7 +81,7 @@ Status per language: `–` not written, `draft` written and awaiting my review, 
 
 | Topic | How it applies to this site | What I do about it |
 |---|---|---|
-| Oversharing | First name, university, school numbers and contest results together identify me. That is the purpose of a personal site, but nothing beyond it is needed. | Publish only what section 3 marks public. No surname, birth date, phone, address or grades. Teammates are not named. No photo until I decide. |
+| Oversharing | First name, university, school numbers and contest results together identify me. That is the purpose of a personal site, but nothing beyond it is needed. | Publish only what section 3 marks public. No surname, birth date, phone, address or grades. Teammates are not named. One photo of me, on the home page only, without the hidden data a camera adds (place, time, device). |
 | Copyright | Music, images, fonts or code taken from elsewhere may belong to someone. | The melody is a public-domain composition that the browser synthesises, so no recording is involved. No stock images and no web fonts. Rating data describes my own account. Development tools are open-source and are not shipped with the site. |
 | False claims | Drafted text tends to upgrade facts ("expert", "award-winning"). My 2026–2027 season has no result yet. | Every statement must trace to the owner brief. Numbers are copied exactly. Results that do not exist yet are worded as plans. I read all text before release. |
 | Bias in generated text | A translation can shift tone between languages, assume grammatical gender, or make one language richer than another. | The same keys and facts exist in all three languages, enforced by automated checks. I review the Kazakh and Russian wording myself and keep the tone factual. |
