@@ -21,6 +21,7 @@ Work in progress. This file is updated as each part lands.
 | `npm install` | Installs the development tools (Playwright, axe-core, Mermaid) |
 | `npm test` | Runs the unit tests |
 | `npm run diagrams` | Renders the Mermaid diagram sources in `docs/diagrams/` to PNG |
+| `npm run serve -- <folder>` | Serves a folder (default `dist`) at `http://localhost:4173` for local preview |
 
 ## Where things are
 

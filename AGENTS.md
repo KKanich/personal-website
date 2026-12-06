@@ -40,6 +40,7 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 |---|---|
 | `npm test` | Runs all unit tests with the Node test runner. |
 | `npm run diagrams` | Renders `docs/diagrams/*.mmd` (Mermaid source) to PNG files next to them. |
+| `npm run serve -- <folder>` | Serves a folder (default `dist`) at `http://localhost:4173` for local preview. |
 
 New commands are added to this table in the same commit that adds the script.
 
