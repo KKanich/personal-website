@@ -46,6 +46,10 @@ test('AC-16 the chart draws one note per contest in the wide and in the phone la
   assert.equal(html.match(/class="note"/g).length, contests.length * 2);
 });
 
+test('AC-16 the caption is the last thing in the figure, where HTML allows it', () => {
+  assert.match(ratingChart(contests, text), /<\/figcaption>\s*<\/figure>$/);
+});
+
 test('AC-16 the chart labels the lowest, highest and current rating', () => {
   const html = ratingChart(contests, text);
   for (const label of ['>442<', '>1774<', '>1732<']) assert.ok(html.includes(label), label);

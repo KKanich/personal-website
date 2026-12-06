@@ -223,6 +223,16 @@ test('AC-13 the contact form carries its messages in the page language and label
   }
 });
 
+test('AC-13 the three fields of the form are marked as required', async () => {
+  // The form checks itself (novalidate), so this mark is for screen readers: they announce the field as required.
+  for (const lang of site.languages) {
+    const html = await page(lang, 'contact');
+    for (const field of ['name', 'email', 'message']) {
+      assert.match(html, new RegExp(`<(input|textarea) id="f-${field}"[^>]* required[ >]`), `${lang} ${field}`);
+    }
+  }
+});
+
 test('AC-14 the address is not written in the page as plain text', async () => {
   const address = `${site.emailUser}@${site.emailDomain}`;
   for (const { file, html } of await everyFile()) {
@@ -269,6 +279,13 @@ test('AC-21 the server settings redirect to HTTPS, hide folder listings and name
   assert.match(settings, /Options -Indexes/);
   assert.match(settings, /ErrorDocument 404 \/404\.html/);
   assert.match(settings, /Content-Security-Policy/);
+});
+
+test('AC-22 the server sends the same policy as the pages declare, and also forbids framing', async () => {
+  const settings = await readFile(path.join(out, '.htaccess'), 'utf8');
+  const sent = settings.match(/Header set Content-Security-Policy "([^"]+)"/)[1];
+  const declared = (await page('en', 'index')).match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.equal(sent, `${declared.replaceAll('&#39;', "'")}; frame-ancestors 'none'`);
 });
 
 test('AC-25 every page with its styles and scripts stays under 1 MiB', async () => {
