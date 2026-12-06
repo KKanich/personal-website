@@ -253,6 +253,7 @@ test.describe('scripts switched off', () => {
 });
 
 test('NFR-03 automated accessibility check finds no WCAG 2.1 A or AA problem', async ({ page }) => {
+  test.slow(); // sixteen pages are analysed in full; on a busy computer that takes longer than 30 seconds
   for (const address of [...allPages, '/404.html']) {
     await page.goto(address);
     for (const folded of await page.locator('details').all()) await folded.locator('summary').click();
