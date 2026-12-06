@@ -1,12 +1,10 @@
 // Clair de Lune while browsing. After the visitor switches sound on, every press of a button
-// and every scroll point that comes into view plays the next notes of the melody.
+// and every set point reached while scrolling down plays the next notes of the melody.
 // Nothing sounds before the visitor has pressed the switch.
 
 import { start, stop, playNotes, isRunning } from './audio.js';
 import { isPlaying } from './sonata/player.js';
-
-// What counts as a scroll point: headings, staff rules, table rows, list items and fact rows.
-const SCROLL_POINTS = 'main h2, main h3, main .staff, main tbody tr, main li, main dl > div';
+import { scrollTracker } from './scroll-points.js';
 
 // The browser can block storage (private mode). Sound then works, but is not remembered.
 function read(store, key) {
@@ -52,24 +50,17 @@ async function playNextStep(fromPress) {
   playNotes(steps[place].notes);
 }
 
-// Tells when a scroll point comes into view. Each point counts once per visit of the page.
-function watchScrollPoints() {
-  let pageJustOpened = true;
-  const watcher = new IntersectionObserver(
-    (reports) => {
-      const arrived = reports.filter((report) => report.isIntersecting);
-      for (const report of arrived) watcher.unobserve(report.target);
-      // The first report lists what is on screen when the page opens.
-      // Those points make no sound: sound never starts by itself.
-      if (pageJustOpened) {
-        pageJustOpened = false;
-        return;
-      }
-      if (arrived.length > 0) playNextStep(false);
+// Plays the next step each time the visitor scrolls down to a new set point (see scroll-points.js).
+// The count starts where the page opens, so a page that opens further down makes no sound by itself.
+function watchScrolling() {
+  const reachedNewPoint = scrollTracker(window.scrollY);
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (reachedNewPoint(window.scrollY)) playNextStep(false);
     },
-    { rootMargin: '0px 0px -20% 0px' }, // a point has "arrived" when it is above the lowest fifth of the screen
+    { passive: true }, // this listener never holds scrolling back
   );
-  for (const point of document.querySelectorAll(SCROLL_POINTS)) watcher.observe(point);
 }
 
 export function setUpSound(button) {
@@ -101,5 +92,5 @@ export function setUpSound(button) {
     if (pressed && pressed !== button && !pressed.hasAttribute('data-play')) playNextStep(true);
   });
 
-  watchScrollPoints();
+  watchScrolling();
 }
