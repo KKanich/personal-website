@@ -37,6 +37,21 @@ test('AC-17 the note being played is highlighted and named', async ({ page }) =>
   await expect(page.locator('#rating [data-now]')).toHaveText(/^\d{4}-\d{2}-\d{2}: \d+$/);
 });
 
+test('AC-27 when the visitor asked for reduced motion, the note being played is named but not highlighted', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await playButton(page).click();
+  await expect(page.locator('#rating [data-now]')).toHaveText(/^\d{4}-\d{2}-\d{2}: \d+$/);
+
+  // The highlight is a thick outline that runs along the chart. With reduced motion (rule S-07)
+  // the note being played has the same outline as a note that is not being played.
+  const outline = (selector) =>
+    page.locator(selector).first().evaluate((note) => {
+      const style = getComputedStyle(note);
+      return `${style.stroke} ${style.strokeWidth}`;
+    });
+  expect(await outline('.tone.is-on:visible .note')).toBe(await outline('.tone:not(.is-on):visible .note'));
+});
+
 test('AC-17 Stop silences the melody at once and offers Play again', async ({ page }) => {
   const button = playButton(page);
   await button.click();
