@@ -45,12 +45,19 @@ test('AC-04 the site opens in the language chosen before', async ({ page }) => {
   await expect(page).toHaveURL(/\/kk\/index\.html/);
 });
 
-for (const [locale, expected] of [['kk-KZ', 'kk'], ['ru-RU', 'ru'], ['en-GB', 'en'], ['de-DE', 'kk']]) {
+// The language of the browser must not decide, so the result is the same in all four.
+for (const locale of ['kk-KZ', 'ru-RU', 'en-GB', 'de-DE']) {
   test.describe(`browser language ${locale}`, () => {
     test.use({ locale });
-    test(`AC-05 without a saved choice the site opens in ${expected}`, async ({ page }) => {
+    test('AC-05 without a saved choice the start page waits, and the language I press opens', async ({ page }) => {
       await page.goto('/');
-      await expect(page).toHaveURL(new RegExp(`/${expected}/index\\.html`));
+      await page.waitForTimeout(500); // long enough for a script to have chosen for the visitor
+      await expect(page).toHaveURL(/\/(\?i=1)?$/); // still the start page ("?i=1" is added by the host)
+      for (const lang of site.languages) {
+        await expect(page.locator(`a[data-lang="${lang}"]`)).toHaveText(texts[lang].site.langName);
+      }
+      await page.locator('a[data-lang="ru"]').click();
+      await expect(page).toHaveURL(/\/ru\/index\.html/);
     });
   });
 }
