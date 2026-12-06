@@ -57,6 +57,7 @@ export function renderPage({ lang, pageId, texts, site, body }) {
 <a class="skip" href="#main">${e(text.site.skip)}</a>
 <header class="top wrap">
 <a class="brand" href="/${e(lang)}/index.html">${e(text.site.name)}</a>
+<button type="button" class="sound" data-sound data-off="${e(text.site.soundOff)}" hidden>${e(text.site.soundOn)}</button>
 <nav class="langs" aria-label="${e(text.site.languages)}"><ul>${languageLinks(lang, pageId, texts, site)}</ul></nav>
 </header>
 <nav class="keys wrap" aria-label="${e(text.site.mainNav)}"><ul>${keys}</ul></nav>

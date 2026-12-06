@@ -43,13 +43,12 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .skip:focus { top: 0.5rem; }
 
-/* ---- Header: site name and languages ---- */
+/* ---- Header: site name on the left, sound switch and languages on the right ---- */
 
 .top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0 1.25rem;
   padding-block: 0.5rem;
 }
@@ -58,10 +57,24 @@ a:hover { text-decoration-thickness: 2px; }
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
+  margin-right: auto; /* pushes everything after it to the right */
   font: italic 1.25rem/1 var(--serif);
   color: var(--ink);
   text-decoration: none;
 }
+
+/* The sound switch is a small white key; it turns dark, like a pressed key, while sound is on. */
+.sound {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 0.9375rem var(--sans);
+  cursor: pointer;
+}
+.sound.is-on { background: var(--ink); color: var(--paper); }
 
 .langs { margin-inline: -0.6rem; }
 .langs ul { display: flex; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
@@ -296,6 +309,9 @@ section > p { max-width: 42rem; margin: 0 0 1rem; }
 }
 
 @media (max-width: 42rem) {
+  /* The languages get their own row under the site name and the sound switch. */
+  .langs { flex-basis: 100%; }
+
   /* Keys become tall and narrow; labels run up the key. */
   .keys a { justify-content: center; height: 6.75rem; padding: 0.5rem 0; }
   .keys a span { writing-mode: vertical-rl; transform: rotate(180deg); }

@@ -58,6 +58,10 @@ export async function build({ contentDir = 'content', srcDir = 'src', outDir = '
   await cp(path.join(srcDir, 'assets'), path.join(outDir, 'assets'), { recursive: true });
   await cp(path.join(srcDir, 'static'), outDir, { recursive: true });
 
+  // The melody is data that a script fetches after the visitor switches sound on.
+  await mkdir(path.join(outDir, 'assets', 'data'), { recursive: true });
+  await cp(path.join(contentDir, 'melody.json'), path.join(outDir, 'assets', 'data', 'melody.json'));
+
   return { pages: site.languages.length * site.pages.length + 2 };
 }
 

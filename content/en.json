@@ -6,7 +6,9 @@
     "mainNav": "Main navigation",
     "languages": "Language",
     "footer": "Kanat, 2026",
-    "privacyLink": "Privacy"
+    "privacyLink": "Privacy",
+    "soundOn": "Switch sound on",
+    "soundOff": "Switch sound off"
   },
   "nav": {
     "index": "Home",
@@ -161,7 +163,7 @@
       "The hosting provider's browser check sets one technical cookie; I cannot switch it off.",
       "The site loads nothing from other websites.",
       "It stores no personal data, and the contact form sends nothing to the site.",
-      "Only your language choice is saved, in your own browser."
+      "Your own browser keeps three things and nothing else: your language, whether sound is on and, until you close the tab, your place in the melody."
     ]
   }
 }

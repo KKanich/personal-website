@@ -3,6 +3,7 @@
 import { pickLanguage, rememberLanguage, savedLanguage } from './lang.js';
 import { validateContact, buildMailto } from './form.js';
 import { setUpPlayer } from './sonata/player.js';
+import { setUpSound } from './browse-melody.js';
 
 // 1. Remember the language when a language link is used. The link itself is not blocked.
 for (const link of document.querySelectorAll('a[data-lang]')) {
@@ -51,3 +52,7 @@ if (form) {
 // 4. Rating melody: the chart gets a working Play button.
 const score = document.querySelector('figure.score');
 if (score) setUpPlayer(score);
+
+// 5. Sound while browsing: the switch in the header. It is off until the visitor presses it.
+const soundSwitch = document.querySelector('[data-sound]');
+if (soundSwitch) setUpSound(soundSwitch);

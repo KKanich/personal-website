@@ -106,19 +106,24 @@ test('AC-19 while the rating melody plays, the browsing melody waits', async ({ 
   await page.goto('/en/achievements.html');
   await soundSwitch(page).click();
   await expect.poll(() => stepsHeard(page)).toBe(1);
-  const firstStep = (await soundOf(page)).length;
 
+  // Bring the Play button on screen first: scrolling to it passes scroll points, which sound.
   const play = page.locator('#rating button[data-play]');
+  await play.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const stepsBefore = await stepsHeard(page);
+  const notesBefore = (await soundOf(page)).length;
+
   await play.click(); // starts the rating melody; this press plays no browsing notes
   await scrollToBottom(page); // scroll points pass while the rating plays
   await play.click(); // Stop
   const afterRating = (await soundOf(page)).length;
-  expect(afterRating).toBeGreaterThan(firstStep + 2);
+  expect(afterRating).toBeGreaterThan(notesBefore + 2);
 
-  // The next press continues Clair de Lune at its second step: it did not move on during the rating.
+  // The next press continues Clair de Lune exactly where it was: it did not move on during the rating.
   await page.locator('#rating summary').click();
-  const second = melody.steps[1].notes.map(hertz);
-  await expect.poll(async () => (await soundOf(page)).slice(afterRating, afterRating + second.length)).toEqual(second);
+  const next = melody.steps[stepsBefore].notes.map(hertz);
+  await expect.poll(async () => (await soundOf(page)).slice(afterRating, afterRating + next.length)).toEqual(next);
 });
 
 test('AC-19 switching sound off also stops the rating melody', async ({ page }) => {
