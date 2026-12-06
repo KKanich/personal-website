@@ -8,9 +8,10 @@ The site is static: plain HTML, CSS and JavaScript with no runtime dependencies,
 
 ## Status
 
-First version (tag `v0.1-first-output`): five pages in three languages, a start page that picks the
-language, an error page, the contact form and the rating history drawn as a score. Sound is the next
-iteration. This file is updated as each part lands.
+Five pages in Kazakh, Russian and English, a start page that picks the language, an error page, a
+contact form that opens the mail program, the rating history drawn as a score that can be played, and
+Clair de Lune while browsing once the visitor switches sound on. The tag `v0.1-first-output` marks the
+first version without sound. Not uploaded yet; this file is updated as each part lands.
 
 ## Requirements
 
@@ -39,6 +40,7 @@ iteration. This file is updated as each part lands.
 | `src/static/` | Files copied as they are to the site root (`.htaccess`) |
 | `tools/` | Build script, safety scan, preview server, rating snapshot |
 | `tests/unit/` | Unit tests, each named after the acceptance criterion it checks |
+| `tests/e2e/` | Browser tests (Playwright), named the same way |
 | `dist/` | The built site, ready to upload. Generated, not committed |
 | `docs/` | Requirements, design, testing, security, AI workflow and launch records |
 | `AGENTS.md` | Rules and conventions for AI coding agents working in this repository |

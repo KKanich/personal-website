@@ -7,10 +7,10 @@ sequenceDiagram
   participant AU as audio.js
   participant W as Web Audio in the browser
 
-  Note over A: The chart and the data table are already in the HTML, built from rating.json. No sound yet.
+  Note over A: The chart is already in the HTML, built from rating.json. No sound yet.
   V->>A: presses Play
   A->>PL: click event
-  PL->>A: reads the ratings from the data table
+  PL->>A: reads the ratings carried by the chart
   PL->>M: ratingToNotes(ratings)
   M-->>PL: one note per contest, a higher rating never gets a lower note
   PL->>AU: start()

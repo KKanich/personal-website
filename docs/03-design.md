@@ -27,7 +27,7 @@ These follow from the acceptance criteria and hold for every page.
 
 | Constraint | Source |
 |---|---|
-| Top of every page, in this order: skip link, site name, language selector, navigation with five items. The sound switch joins the language selector in iteration 2 | AC-02, AC-03, AC-12, AC-18 |
+| Top of every page, in this order: skip link, site name, sound switch, language selector, navigation with five items | AC-02, AC-03, AC-12, AC-18 |
 | Home page: name, introduction and language selector fit on the first screen at 375×667 and 1280×720 | AC-01 |
 | One column on a phone; nothing wider than the screen from 360 px | AC-10, NFR-01 |
 | Navigation targets at least 44 px high on a phone; the current page is marked | AC-11, FR-11 |
@@ -134,8 +134,16 @@ The rating melody and the browsing notes use the same module.
 ![Rating player states](diagrams/08-state-rating-player.png)
 
 **Sound while browsing.** `content/melody.json` holds bars 1–8 of Clair de Lune as 46 steps; each step
-lists the notes that begin together. With sound switched on, each button press and each scroll point
-plays the next step. The file is fetched only after the visitor switches sound on.
+lists the notes that begin together. With sound switched on, each press and each scroll point plays the
+next step. The build copies the file to `assets/data/`, and the browser fetches it only after the
+visitor switches sound on.
+
+- A press is a click on any button or fold-out line. Switching sound on is itself the first press.
+  The Play button of the rating melody is left out, because it starts its own music.
+- Scroll points are the headings, staff rules, table rows, list items and fact rows of a page. Each
+  counts once per visit of the page. Points that are on screen when a page opens make no sound.
+- While the rating melody plays, the browsing melody waits and keeps its place.
+- Switching sound off silences everything at once, the rating melody included.
 
 ![Browsing sound states](diagrams/07-state-browse-sound.png)
 

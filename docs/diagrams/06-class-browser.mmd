@@ -3,37 +3,40 @@ classDiagram
 
   class Main["assets/js/main.js"] {
     <<entry module>>
-    +start()
-  }
-  class Player["assets/js/sonata/player.js"] {
-    <<module>>
-    +play(ratings, onStep)
-    +stop()
-  }
-  class Browse["assets/js/browse-melody.js"] {
-    <<module>>
-    +setSound(on)
-    +playNextStep()
-  }
-  class Lang["assets/js/lang.js"] {
-    <<module>>
-    +pickLanguage(saved, browserLanguages) string
-    +rememberLanguage(lang)
+    wires each page when it loads
   }
   class Form["assets/js/form.js"] {
     <<module>>
+    +LIMITS
     +validateContact(fields) Errors
-    +buildMailto(address, fields) string
+    +buildMailto(address, fields, subject) string
+  }
+  class Player["assets/js/sonata/player.js"] {
+    <<module>>
+    +setUpPlayer(figure)
+    +isPlaying() boolean
+  }
+  class Browse["assets/js/browse-melody.js"] {
+    <<module>>
+    +setUpSound(button)
+  }
+  class Lang["assets/js/lang.js"] {
+    <<module>>
+    +LANGUAGES
+    +pickLanguage(saved, browserLanguages) string
+    +savedLanguage() string
+    +rememberLanguage(lang)
   }
   class Mapping["assets/js/sonata/mapping.js"] {
     <<module>>
+    +SCALE
     +ratingToNotes(ratings) string[]
   }
   class Audio["assets/js/audio.js"] {
     <<module>>
     +noteToFrequency(name) number
     +start()
-    +playNotes(names)
+    +playNotes(names, seconds)
     +stop()
   }
   class Storage["Browser storage"] {
@@ -49,13 +52,14 @@ classDiagram
     GainNode
   }
 
-  Main ..> Player : Achievements page
+  Main ..> Form : Contact page
+  Main ..> Player : pages with the chart
   Main ..> Browse : every page
   Main ..> Lang : every page
-  Main ..> Form : Contact page
   Player ..> Mapping : ratings to notes
   Player ..> Audio : plays notes
+  Browse ..> Player : waits while it plays
   Browse ..> Audio : plays note groups
-  Audio ..> WebAudio : synthesises sound
   Browse ..> Storage : sound, melodyStep
   Lang ..> Storage : lang
+  Audio ..> WebAudio : synthesises sound

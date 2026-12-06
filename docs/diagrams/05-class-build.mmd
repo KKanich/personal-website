@@ -3,27 +3,26 @@ classDiagram
 
   class Build["tools/build.js"] {
     <<script>>
-    +build(contentDir, outDir)
+    +build(contentDir, srcDir, outDir)
   }
   class Content["tools/lib/content.js"] {
     <<module>>
     +loadContent(dir) Content
-    +missingKeys(languages) string[]
+    +missingKeys(texts) string[]
   }
   class Pages["src/templates/pages.js"] {
     <<module>>
-    +home(text) string
-    +education(text) string
-    +achievements(text, rating) string
-    +projects(text) string
-    +contact(text, site) string
+    +pages
     +startPage(texts, site) string
     +notFound(texts, site) string
   }
   class Layout["src/templates/layout.js"] {
     <<module>>
-    +renderPage(lang, pageId, text, site, body) string
-    +languageLinks(lang, pageId, site) string
+    +CSP
+    +renderPage(lang, pageId, texts, site, body) string
+    +renderBare(lang, title, description, body) string
+    +languageLinks(lang, pageId, texts, site) string
+    +staffRule() string
   }
   class ContentFiles["content/*.json"] {
     <<data>>
@@ -34,12 +33,15 @@ classDiagram
   }
   class Chart["src/templates/chart.js"] {
     <<module>>
-    +ratingChart(points, text) string
-    +ratingTable(points, text) string
+    +summary(contests) Numbers
+    +noteY(rating) number
+    +ratingChart(contests, text) string
+    +ratingTable(contests, text) string
   }
   class Html["src/templates/html.js"] {
     <<module>>
     +escapeHtml(value) string
+    +fill(text, values) string
   }
   class Dist["dist/"] {
     <<output>>
@@ -50,7 +52,7 @@ classDiagram
   }
   class Safety["tools/check-safety.js"] {
     <<script>>
-    +scan(dir) Finding[]
+    +scan(root, options) Finding[]
   }
 
   Build ..> Content : loads and checks

@@ -1,8 +1,8 @@
 stateDiagram-v2
   direction LR
   [*] --> Off : first visit
-  Off --> On : visitor switches sound on
-  On --> Off : visitor switches sound off
+  Off --> On : visitor switches sound on / play the next note group
+  On --> Off : visitor switches sound off / silence at once
   On --> On : button pressed or scroll point passed / play the next note group
 
   note right of On
