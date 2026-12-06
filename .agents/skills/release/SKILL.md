@@ -28,7 +28,9 @@ stores hosting credentials and never logs in to the hosting panel or FTP.
 
 ## After the owner uploads
 
-7. Run the browser tests against the public HTTPS address and record the results.
+7. Open the public address in a real browser first and look at one page in each language. Only
+   when all three are there, run the browser tests against the public HTTPS address, one browser
+   at a time (`--project=edge-laptop`), and record the results.
 8. Check by hand what tests cannot: Kazakh letters render, the padlock is shown, sound works after a click.
 9. Record in `docs/07-launch.md`: public URL, date, tag, commit id, and any hosting limitation observed.
 
@@ -38,3 +40,7 @@ stores hosting credentials and never logs in to the hosting panel or FTP.
 - Pushing tags or commits to the remote needs the owner's approval each time.
 - Command-line tools such as `curl` cannot pass InfinityFree's browser check; a failed `curl` does not
   mean the site is down. Verify with a real browser.
+- InfinityFree answers many quick requests, above all requests for addresses that do not exist, with
+  `429 Too Many Requests - Scanner activity detected` and then refuses that computer for about an
+  hour. Never run the whole test set in parallel against the public site, and do not probe it with
+  lists of addresses. A 429 means: stop and wait, do not retry.

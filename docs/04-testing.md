@@ -30,7 +30,7 @@ Rules I follow:
 |---|---|
 | `npm test` | All unit tests, including the safety scan |
 | `npm run test:e2e` | Builds the site and runs the browser tests against `dist/` on localhost |
-| `$env:BASE_URL="https://24b032134.42web.io"; npx playwright test` (PowerShell) | The same browser tests against the public site |
+| `$env:BASE_URL="https://24b032134.42web.io"; npx playwright test --project=edge-laptop` (PowerShell) | The same browser tests against the public site, one at a time and in one browser, because the host blocks a computer that sends many quick requests |
 | `npm run trace` | Writes [traceability.md](traceability.md) from the results |
 
 ## 3. Environment
