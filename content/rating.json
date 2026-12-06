@@ -1,0 +1,359 @@
+{
+  "handle": "Kanich",
+  "source": "https://codeforces.com/api/user.rating?handle=Kanich",
+  "savedOn": "2026-12-06",
+  "contests": [
+    {
+      "id": 1901,
+      "name": "Educational Codeforces Round 158 (Rated for Div. 2)",
+      "date": "2023-11-24",
+      "rank": 6087,
+      "oldRating": 0,
+      "newRating": 442
+    },
+    {
+      "id": 1905,
+      "name": "Codeforces Round 915 (Div. 2)",
+      "date": "2023-12-16",
+      "rank": 6219,
+      "oldRating": 442,
+      "newRating": 746
+    },
+    {
+      "id": 1913,
+      "name": "Educational Codeforces Round 160 (Rated for Div. 2)",
+      "date": "2023-12-18",
+      "rank": 5133,
+      "oldRating": 746,
+      "newRating": 989
+    },
+    {
+      "id": 1914,
+      "name": "Codeforces Round 916 (Div. 3)",
+      "date": "2023-12-19",
+      "rank": 6768,
+      "oldRating": 989,
+      "newRating": 1104
+    },
+    {
+      "id": 1909,
+      "name": "Pinely Round 3 (Div. 1 + Div. 2)",
+      "date": "2023-12-23",
+      "rank": 7890,
+      "oldRating": 1104,
+      "newRating": 1134
+    },
+    {
+      "id": 1915,
+      "name": "Codeforces Round 918 (Div. 4)",
+      "date": "2023-12-28",
+      "rank": 8109,
+      "oldRating": 1134,
+      "newRating": 1165
+    },
+    {
+      "id": 1916,
+      "name": "Good Bye 2023",
+      "date": "2023-12-30",
+      "rank": 7506,
+      "oldRating": 1165,
+      "newRating": 1205
+    },
+    {
+      "id": 1935,
+      "name": "Codeforces Round 932 (Div. 2)",
+      "date": "2024-03-05",
+      "rank": 11057,
+      "oldRating": 1205,
+      "newRating": 1165
+    },
+    {
+      "id": 1941,
+      "name": "Codeforces Round 933 (Div. 3)",
+      "date": "2024-03-11",
+      "rank": 1018,
+      "oldRating": 1165,
+      "newRating": 1322
+    },
+    {
+      "id": 2030,
+      "name": "Codeforces Round 979 (Div. 2)",
+      "date": "2024-10-19",
+      "rank": 3599,
+      "oldRating": 1322,
+      "newRating": 1359
+    },
+    {
+      "id": 2033,
+      "name": "Codeforces Round 981 (Div. 3)",
+      "date": "2024-10-24",
+      "rank": 7018,
+      "oldRating": 1359,
+      "newRating": 1319
+    },
+    {
+      "id": 2027,
+      "name": "Codeforces Round 982 (Div. 2)",
+      "date": "2024-10-26",
+      "rank": 7369,
+      "oldRating": 1319,
+      "newRating": 1264
+    },
+    {
+      "id": 2036,
+      "name": "Codeforces Round 984 (Div. 3)",
+      "date": "2024-11-02",
+      "rank": 1151,
+      "oldRating": 1264,
+      "newRating": 1368
+    },
+    {
+      "id": 2037,
+      "name": "Codeforces Round 988 (Div. 3)",
+      "date": "2024-11-17",
+      "rank": 1986,
+      "oldRating": 1368,
+      "newRating": 1395
+    },
+    {
+      "id": 2050,
+      "name": "Codeforces Round 991 (Div. 3)",
+      "date": "2024-12-05",
+      "rank": 1259,
+      "oldRating": 1395,
+      "newRating": 1449
+    },
+    {
+      "id": 2060,
+      "name": "Codeforces Round 998 (Div. 3)",
+      "date": "2025-01-19",
+      "rank": 2209,
+      "oldRating": 1449,
+      "newRating": 1471
+    },
+    {
+      "id": 2063,
+      "name": "Codeforces Round 1000 (Div. 2)",
+      "date": "2025-01-22",
+      "rank": 4439,
+      "oldRating": 1471,
+      "newRating": 1461
+    },
+    {
+      "id": 2074,
+      "name": "Codeforces Round 1009 (Div. 3)",
+      "date": "2025-03-11",
+      "rank": 3647,
+      "oldRating": 1461,
+      "newRating": 1444
+    },
+    {
+      "id": 2091,
+      "name": "Codeforces Round 1013 (Div. 3)",
+      "date": "2025-03-25",
+      "rank": 2958,
+      "oldRating": 1444,
+      "newRating": 1446
+    },
+    {
+      "id": 2093,
+      "name": "Codeforces Round 1016 (Div. 3)",
+      "date": "2025-04-08",
+      "rank": 2662,
+      "oldRating": 1446,
+      "newRating": 1452
+    },
+    {
+      "id": 2103,
+      "name": "Codeforces Round 1019 (Div. 2)",
+      "date": "2025-04-21",
+      "rank": 3435,
+      "oldRating": 1452,
+      "newRating": 1451
+    },
+    {
+      "id": 2106,
+      "name": "Codeforces Round 1020 (Div. 3)",
+      "date": "2025-04-24",
+      "rank": 1210,
+      "oldRating": 1451,
+      "newRating": 1494
+    },
+    {
+      "id": 2109,
+      "name": "Codeforces Round 1025 (Div. 2)",
+      "date": "2025-05-17",
+      "rank": 3075,
+      "oldRating": 1494,
+      "newRating": 1494
+    },
+    {
+      "id": 2110,
+      "name": "Codeforces Round 1026 (Div. 2)",
+      "date": "2025-05-24",
+      "rank": 2013,
+      "oldRating": 1494,
+      "newRating": 1539
+    },
+    {
+      "id": 2114,
+      "name": "Codeforces Round 1027 (Div. 3)",
+      "date": "2025-05-26",
+      "rank": 1022,
+      "oldRating": 1539,
+      "newRating": 1576
+    },
+    {
+      "id": 2116,
+      "name": "Codeforces Round 1028 (Div. 2)",
+      "date": "2025-05-31",
+      "rank": 2392,
+      "oldRating": 1576,
+      "newRating": 1580
+    },
+    {
+      "id": 2111,
+      "name": "Educational Codeforces Round 179 (Rated for Div. 2)",
+      "date": "2025-06-03",
+      "rank": 861,
+      "oldRating": 1580,
+      "newRating": 1651
+    },
+    {
+      "id": 2130,
+      "name": "Codeforces Round 1040 (Div. 2)",
+      "date": "2025-07-31",
+      "rank": 429,
+      "oldRating": 1651,
+      "newRating": 1737
+    },
+    {
+      "id": 2133,
+      "name": "Codeforces Round 1044 (Div. 2)",
+      "date": "2025-08-24",
+      "rank": 4044,
+      "oldRating": 1737,
+      "newRating": 1673
+    },
+    {
+      "id": 2134,
+      "name": "Codeforces Round 1045 (Div. 2)",
+      "date": "2025-08-26",
+      "rank": 983,
+      "oldRating": 1673,
+      "newRating": 1727
+    },
+    {
+      "id": 2136,
+      "name": "Codeforces Round 1046 (Div. 2)",
+      "date": "2025-08-28",
+      "rank": 2160,
+      "oldRating": 1727,
+      "newRating": 1695
+    },
+    {
+      "id": 2146,
+      "name": "Codeforces Round 1052 (Div. 2)",
+      "date": "2025-09-21",
+      "rank": 1543,
+      "oldRating": 1695,
+      "newRating": 1697
+    },
+    {
+      "id": 2151,
+      "name": "Codeforces Round 1053 (Div. 2)",
+      "date": "2025-09-24",
+      "rank": 2162,
+      "oldRating": 1697,
+      "newRating": 1646
+    },
+    {
+      "id": 2155,
+      "name": "Codeforces Round 1056 (Div. 2)",
+      "date": "2025-10-05",
+      "rank": 500,
+      "oldRating": 1646,
+      "newRating": 1731
+    },
+    {
+      "id": 2145,
+      "name": "Educational Codeforces Round 183 (Rated for Div. 2)",
+      "date": "2025-10-06",
+      "rank": 1939,
+      "oldRating": 1731,
+      "newRating": 1715
+    },
+    {
+      "id": 2153,
+      "name": "Codeforces Round 1057 (Div. 2)",
+      "date": "2025-10-10",
+      "rank": 3147,
+      "oldRating": 1715,
+      "newRating": 1669
+    },
+    {
+      "id": 2160,
+      "name": "Codeforces Round 1058 (Div. 2)",
+      "date": "2025-10-12",
+      "rank": 1626,
+      "oldRating": 1669,
+      "newRating": 1663
+    },
+    {
+      "id": 2156,
+      "name": "Codeforces Round 1061 (Div. 2)",
+      "date": "2025-10-24",
+      "rank": 331,
+      "oldRating": 1663,
+      "newRating": 1774
+    },
+    {
+      "id": 2176,
+      "name": "Codeforces Round 1070 (Div. 2)",
+      "date": "2025-12-11",
+      "rank": 3607,
+      "oldRating": 1774,
+      "newRating": 1693
+    },
+    {
+      "id": 2229,
+      "name": "Spectral::Cup 2026 Round 2 (Codeforces Round 1100, Div. 1 + Div. 2)",
+      "date": "2026-05-23",
+      "rank": 1548,
+      "oldRating": 1693,
+      "newRating": 1709
+    },
+    {
+      "id": 2232,
+      "name": "Codeforces Round 1101 (Div. 2)",
+      "date": "2026-05-30",
+      "rank": 4715,
+      "oldRating": 1709,
+      "newRating": 1630
+    },
+    {
+      "id": 2250,
+      "name": "Codeforces Round 1112 (Div. 2)",
+      "date": "2026-07-26",
+      "rank": 937,
+      "oldRating": 1630,
+      "newRating": 1659
+    },
+    {
+      "id": 2263,
+      "name": "Codeforces Round 1120 (Div. 2)",
+      "date": "2026-09-12",
+      "rank": 556,
+      "oldRating": 1659,
+      "newRating": 1707
+    },
+    {
+      "id": 2274,
+      "name": "Codeforces Round 1127 (Div. 2, Based on Mexican Olympiad in Informatics 2026)",
+      "date": "2026-10-11",
+      "rank": 338,
+      "oldRating": 1707,
+      "newRating": 1732
+    }
+  ]
+}
