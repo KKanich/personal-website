@@ -31,6 +31,7 @@ first version without sound. Not uploaded yet; this file is updated as each part
 | `npm run docx` | Builds the Word files of the submission in `deliverables/` from `docs/` (needs [pandoc](https://pandoc.org)); keeps a Word file that already exists |
 | `npm run serve -- <folder>` | Serves a folder (default `dist`) at `http://localhost:4173` for local preview |
 | `npm run rating` | Saves the public Codeforces rating history to `content/rating.json` (needs internet, run by hand) |
+| `npm run photo -- <file>` | Prepares my photo for the home page: a square of 480 px without hidden camera data. The photo is not in this repository; without it the home page has no picture |
 
 ## Where things are
 

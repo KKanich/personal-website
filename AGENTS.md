@@ -47,6 +47,7 @@ Folders appear as the work reaches them. If a folder is missing, it has not been
 | `npm run docx` | Builds the Word files of the submission in `deliverables/` from `docs/`. Needs pandoc. Never overwrites an existing Word file unless `-- --force` is added. |
 | `npm run serve -- <folder>` | Serves a folder (default `dist`) at `http://localhost:4173` for local preview. |
 | `npm run rating` | Saves the public Codeforces rating history to `content/rating.json`. Needs internet; run by hand, never by the build. |
+| `npm run photo -- <file>` | Prepares the owner's photo for the home page: a square of 480 px without hidden camera data, saved as `src/assets/img/kanat.jpg`. Run by the owner; the file is not committed and agents do not open it. |
 
 New commands are added to this table in the same commit that adds the script.
 

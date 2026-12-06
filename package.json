@@ -15,6 +15,7 @@
     "safety": "node tools/check-safety.js",
     "serve": "node tools/serve.js",
     "rating": "node tools/fetch-rating.js Kanich",
+    "photo": "node tools/photo.js",
     "diagrams": "node tools/docs/render-diagrams.js",
     "docx": "node tools/docs/make-docx.js"
   },
