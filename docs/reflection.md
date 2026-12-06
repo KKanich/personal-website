@@ -25,8 +25,8 @@ follow scrolling, from elements of the page to the distance scrolled, and I rena
 Late changes are cheap in a small static site with tests, but each one also meant new records,
 diagrams and a new upload.
 
-**What I did not finish.** The test with another person did not happen, and the manual checks on my
-phone, in Firefox and by ear are recorded as not run. The wireframes were drawn late, after the
+**What came too late.** The test with another person and my manual checks on the phone, in Firefox
+and by ear happened only in the last hours before the deadline. The wireframes were drawn late, after the
 prototype, so they document the layout more than they guided it. The final build went onto
 the server only in the last hour before the deadline, so the automated tests ran completely only on
 my laptop, not against the public address.

@@ -1,14 +1,14 @@
 {
   "howToFill": "One entry per check done by a person. result is 'pass', 'fail' or 'not run'. When a check has been done, write the date and who did it ('me' or 'second tester'), and a note if something was noticed.",
   "checks": [
-    { "id": "AC-06", "check": "On the public site the Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly on laptop and phone", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-10", "check": "On my own phone no page needs sideways scrolling, in all three languages", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-11", "check": "On my own phone I can reach every page with a thumb", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-12", "check": "In Firefox on the laptop: Tab reaches everything and focus stays visible", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-14", "check": "With valid input my mail program really opens with recipient, subject and message filled in; also with a Russian message of 2000 characters", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-17", "check": "By ear: the rating melody rises and falls with the chart, and Stop silences it at once", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-19", "check": "By ear: with sound on, pressing and scrolling plays the opening of Clair de Lune, also after changing the page", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-21", "check": "The public address opened with http:// arrives on https:// with a valid certificate", "result": "not run", "date": "", "by": "", "note": "" },
-    { "id": "AC-27", "check": "Every page compared with my wireframe and the style rules S-01 to S-07", "result": "not run", "date": "", "by": "", "note": "" }
+    { "id": "AC-06", "check": "On the public site the Kazakh letters ә ғ қ ң ө ұ ү һ і display correctly on laptop and phone", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-10", "check": "On my own phone no page needs sideways scrolling, in all three languages", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-11", "check": "On my own phone I can reach every page with a thumb", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-12", "check": "In Firefox on the laptop: Tab reaches everything and focus stays visible", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-14", "check": "With valid input my mail program really opens with recipient, subject and message filled in; also with a Russian message of 2000 characters", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-17", "check": "By ear: the rating melody rises and falls with the chart, and Stop silences it at once", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-19", "check": "By ear: with sound on, pressing and scrolling plays the opening of Clair de Lune, also after changing the page", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-21", "check": "The public address opened with http:// arrives on https:// with a valid certificate", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" },
+    { "id": "AC-27", "check": "Every page compared with my wireframe and the style rules S-01 to S-07", "result": "pass", "date": "2026-12-06", "by": "me", "note": "" }
   ]
 }
