@@ -1,0 +1,165 @@
+{
+  "site": {
+    "langName": "English",
+    "name": "Rating Sonata",
+    "skip": "Skip to content",
+    "mainNav": "Main navigation",
+    "languages": "Language",
+    "footer": "Kanat, 2026",
+    "privacyLink": "Privacy"
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "achievements": "Achievements",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "start": {
+    "choose": "Choose a language"
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "text": "This address does not exist on the site.",
+    "home": "Go to the home page"
+  },
+  "rating": {
+    "label": "Codeforces · Kanich",
+    "heading": "My rating, written as a score",
+    "chartTitle": "Rating history of Kanich on Codeforces",
+    "chartSummary": "Contests: {count}, from {first} to {last}. Lowest {lowest}, highest {highest}, current {current}.",
+    "caption": "One note per rated contest, {first} to {last}. The five lines are 600, 900, 1200, 1500 and 1800 points; bar lines separate the years. Lowest {lowest}, highest {highest}, now {current}.",
+    "tableSummary": "The same data as a table",
+    "colDate": "Date",
+    "colContest": "Contest",
+    "colRank": "Place",
+    "colRating": "Rating"
+  },
+  "index": {
+    "title": "Kanat — Information Systems student at KBTU",
+    "description": "Personal website of Kanat, an Information Systems student at KBTU: education, contest results, projects, and a rating history written as music.",
+    "name": "Kanat",
+    "facts": "Information Systems · KBTU · year 3 · graduating 2028",
+    "lead": "I am a third-year Information Systems student at KBTU. I compete in ICPC with my team, study data science, and play the piano, which I taught myself.",
+    "glance": [
+      { "value": "{highest}", "text": "highest Codeforces rating, {current} now" },
+      { "value": "2", "text": "seasons qualified for ICPC NEF: 2025–2026 and 2026–2027" },
+      { "value": "1st", "text": "place at WECODE 2026, SDU" },
+      { "value": "{count}", "text": "rated contests since {firstYear}" },
+      { "value": "≈ 2", "text": "years at the piano, self-taught" }
+    ],
+    "ratingMore": "Every contest as a table"
+  },
+  "education": {
+    "title": "Education — Kanat",
+    "description": "KBTU, previous schools and completed subjects.",
+    "heading": "Education",
+    "universityHeading": "University",
+    "university": [
+      { "term": "University", "value": "Kazakh-British Technical University (KBTU)" },
+      { "term": "School", "value": "School of Information Technologies and Engineering (SITE)" },
+      { "term": "Major", "value": "Information Systems" },
+      { "term": "Year", "value": "Third year, enrolled in 2024" },
+      { "term": "Expected graduation", "value": "2028" }
+    ],
+    "schoolsHeading": "Schools",
+    "schools": [
+      { "name": "Lyceum No. 161, Almaty", "years": "Grades 10–11" },
+      { "name": "School No. 74, Almaty", "years": "Grades 1–9" }
+    ],
+    "subjectsHeading": "Completed subjects",
+    "colSubject": "Subject",
+    "colTakeaway": "What I took from it",
+    "subjects": [
+      { "name": "Introduction to Machine Learning", "text": "The fundamental ideas of machine learning." },
+      { "name": "Advanced Statistics", "text": "How to prove statements in statistics." },
+      { "name": "Calculus 2", "text": "Analysis of non-linear functions." },
+      { "name": "Linear Algebra", "text": "The fundamentals." },
+      { "name": "ICPC 2", "text": "Advanced techniques for solving problems." },
+      { "name": "Web Development", "text": "I knew the basics already; here I learned Angular." },
+      { "name": "Databases", "text": "Indexing, recursion, CTEs, window functions and normalisation. Project: I parsed the whole LeetCode problem set with statements, public test cases, details of my submissions, tags and contests." }
+    ]
+  },
+  "achievements": {
+    "title": "Achievements — Kanat",
+    "description": "ICPC and olympiad results, Codeforces rating history, piano.",
+    "heading": "Achievements",
+    "resultsLabel": "Contests",
+    "resultsHeading": "Results",
+    "colSeason": "Season",
+    "colContest": "Contest",
+    "colResult": "Result",
+    "results": [
+      { "season": "2026–2027", "contest": "ICPC NEF, team Min Code - Max Glow", "result": "Qualified" },
+      { "season": "2025–2026", "contest": "ICPC NEF, team TORNADO++", "result": "166th place, 5 problems solved, 3rd degree diploma" },
+      { "season": "2026", "contest": "WECODE, SDU", "result": "1st place, prize of 100,000 KZT" },
+      { "season": "2026", "contest": "KBTU Open, spring and fall", "result": "Author of some problems; helped test the others and check the standings for AI use" },
+      { "season": "2023–2024", "contest": "National olympiad in informatics, Almaty regional stage", "result": "1st degree diploma" }
+    ],
+    "pianoHeading": "Piano",
+    "piano": "About two years, self-taught. Favourite pieces: Liszt's Mazeppa (Transcendental Étude No. 4), Chopin's nocturnes, Scherzo No. 1 and Piano Concerto No. 1, and the first and third movements of Beethoven's Moonlight Sonata.",
+    "activitiesHeading": "Outside classes",
+    "activities": "For now, preparing for ICPC. After NEF, data science."
+  },
+  "projects": {
+    "title": "Projects and plans — Kanat",
+    "description": "Data analysis and database projects, and plans for the next years.",
+    "heading": "Projects and plans",
+    "projectsHeading": "Projects",
+    "does": "What it does",
+    "did": "What I did",
+    "items": [
+      {
+        "name": "Hourly air-quality (AQI) prediction",
+        "does": "Predicts the hourly air quality index from five to six years of records.",
+        "did": "Filled in the missing values, trained the model and checked it with cross-validation: 85% accuracy, with fewer type II errors than type I errors."
+      },
+      {
+        "name": "LeetCode problem-set database",
+        "does": "Stores the whole LeetCode problem set: statements, public test cases, details of my submissions, tags and contests.",
+        "did": "Parsed the data and loaded it into the database, as my project for the Databases course."
+      }
+    ],
+    "dataHeading": "Data science",
+    "data": [
+      "Google Advanced Data Analytics certificate.",
+      "At KBTU: Advanced Statistics and Introduction to Machine Learning."
+    ],
+    "plansHeading": "Plans",
+    "plans": [
+      "Study data science in depth.",
+      "Show a high result at ICPC NEF 2026–2027."
+    ]
+  },
+  "contact": {
+    "title": "Contact — Kanat",
+    "description": "A form that prepares an email, a GitHub link, and the privacy statement.",
+    "heading": "Contact",
+    "formHeading": "Write to me",
+    "formIntro": "The form opens your own mail program with the message ready to send. This site sends and stores nothing.",
+    "noScript": "The form needs scripts to be switched on. You can always reach me on GitHub.",
+    "name": "Your name",
+    "email": "Your email address",
+    "message": "Message",
+    "send": "Open my mail program",
+    "subject": "Message from the website",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "nameTooLong": "The name is too long: 100 characters at most.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "This does not look like an email address.",
+      "messageRequired": "Please write a message.",
+      "messageTooLong": "The message is too long: 2000 characters at most."
+    },
+    "linksHeading": "Links",
+    "github": "GitHub profile",
+    "privacyHeading": "Privacy",
+    "privacy": [
+      "This site sets no cookies of its own and uses no analytics.",
+      "The hosting provider's browser check sets one technical cookie; I cannot switch it off.",
+      "The site loads nothing from other websites.",
+      "It stores no personal data, and the contact form sends nothing to the site.",
+      "Only your language choice is saved, in your own browser."
+    ]
+  }
+}
