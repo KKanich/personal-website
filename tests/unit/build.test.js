@@ -149,6 +149,31 @@ test('AC-24 the error page speaks three languages and links to each home page', 
   }
 });
 
+test('NFR-03 with a photo, the home page shows it with a text alternative in the page language', async () => {
+  const { pages } = await import('../../src/templates/pages.js');
+  const rating = await readJson(path.join(contentDir, 'rating.json'));
+  for (const lang of site.languages) {
+    const html = pages.index(texts[lang], { lang, site, rating, photo: true });
+    const picture = `<img class="portrait" src="/${site.photo}" alt="${texts[lang].index.photoAlt}" width="160" height="160">`;
+    assert.ok(html.includes(picture), lang);
+  }
+});
+
+test('NFR-03 without a photo file, the home page has no picture and no empty frame', async () => {
+  const { pages } = await import('../../src/templates/pages.js');
+  const rating = await readJson(path.join(contentDir, 'rating.json'));
+  const html = pages.index(texts.en, { lang: 'en', site, rating, photo: false });
+  assert.ok(!html.includes('<img'));
+});
+
+test('AC-25 the photo is in the build only when its file exists, and it weighs less than 200 KiB', async () => {
+  const inSource = existsSync(path.join(srcDir, site.photo));
+  const built = path.join(out, site.photo);
+  assert.equal(existsSync(built), inSource);
+  assert.equal((await page('en', 'index')).includes('<img'), inSource);
+  if (inSource) assert.ok((await stat(built)).size < 200 * 1024);
+});
+
 test('AC-16 every page with the chart says in its caption on which day the rating was saved', async () => {
   const { savedOn } = await readJson(path.join(contentDir, 'rating.json'));
   for (const lang of site.languages) {
