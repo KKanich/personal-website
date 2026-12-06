@@ -41,7 +41,8 @@ if (form) {
 
     if (Object.keys(errors).length === 0) {
       const address = `${form.dataset.user}@${form.dataset.domain}`;
-      location.href = buildMailto(address, fields, form.dataset.subject);
+      // A mail link opened "in this window" starts the mail program and leaves the page as it is.
+      window.open(buildMailto(address, fields, form.dataset.subject), '_self');
     }
   });
 }
