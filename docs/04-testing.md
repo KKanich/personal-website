@@ -52,7 +52,7 @@ Browser tests run in three configurations: Edge at 1280×720, Edge at 375×667 w
 
 | Level | Tests | Passed | Failed |
 |---|---|---|---|
-| Unit | 100 | 100 | 0 |
+| Unit | 98 | 98 | 0 |
 | Browser | 51 tests, 153 runs in the three configurations | 151 runs | 0 |
 | Manual | 9 checks | recorded in [manual-checks.json](manual-checks.json) | |
 

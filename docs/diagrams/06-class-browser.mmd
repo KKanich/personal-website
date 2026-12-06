@@ -29,7 +29,7 @@ classDiagram
   class Lang["assets/js/lang.js"] {
     <<module>>
     +LANGUAGES
-    +pickLanguage(saved, browserLanguages) string
+    +pickLanguage(saved) string or null
     +savedLanguage() string
     +rememberLanguage(lang)
   }

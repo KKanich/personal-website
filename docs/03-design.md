@@ -10,7 +10,7 @@ files in [diagrams/](diagrams/); `npm run diagrams` renders them to the images s
 
 | Address | Page | Requirements |
 |---|---|---|
-| `/` | Start page: opens the saved or browser language; shows three plain links | FR-03 |
+| `/` | Start page: three language links; opens by itself only a language chosen before | FR-03 |
 | `/{kk,ru,en}/index.html` | Home | FR-01 |
 | `/{kk,ru,en}/education.html` | Education | FR-04 |
 | `/{kk,ru,en}/achievements.html` | Achievements, rating chart and melody | FR-05, FR-06, FR-07 |
@@ -100,10 +100,13 @@ attributes, and the SVG chart is coloured through the stylesheet.
   `hreflang` links to the other two languages.
 - The language selector is three ordinary links to the same file name in the other folders. A script
   only adds one thing: it saves the chosen language when a link is pressed.
-- The start page `/` runs `pickLanguage`: the saved choice wins; otherwise the first of the browser's
-  languages that the site has; otherwise Kazakh. Then it replaces itself with that language's home
-  page, so the Back button does not return to the start page.
-- With scripts off, the start page stays visible and shows the three links.
+- The start page `/` shows my name and three language links. It runs `pickLanguage`: if a language
+  was chosen on an earlier visit, the page replaces itself with that language's home page, so the
+  Back button does not return to the start page. Without a saved choice nothing is chosen for the
+  visitor and the page waits for a press. The browser's language setting is not read.
+- With scripts off, the start page behaves like on a first visit: it shows the three links.
+- The start page itself and the error page are marked as Kazakh (`fallbackLanguage` in
+  `content/site.json`); the words on them are in all three languages.
 
 ## 6. Storage
 
@@ -166,6 +169,7 @@ in the testing document.
 | D-04 | Sound is synthesised in the browser | Recorded piano samples or an audio file | Nothing to download (NFR-06); no recording whose rights I would need; notes can be played one step at a time (FR-08) | It sounds like a simple synthesiser, not like a real piano |
 | D-05 | The chart is SVG written by my own build code | A chart library | No dependency; a short function I can explain; a text alternative comes with it (AC-16) | No zooming or tooltips |
 | D-06 | While scrolling, a group of notes plays for every 120 px scrolled down | Elements of the page as set points: headings, table rows and list items (the first version) | The same amount of scrolling gives the same amount of music on every page; the distance is one number I can tune; the counting is a small function with unit tests (AC-19) | A note no longer falls exactly on a heading or a table row |
+| D-07 | On a first visit the start page waits for the visitor to choose a language | The browser's language decides, with Kazakh as the fallback (the version first uploaded) | On the public site the start page showed its three links for a moment and then opened English before I had pressed anything. A page that offers a choice should not take it away; a browser set to English does not mean the visitor wants English (AC-05) | One more press on the first visit; a returning visitor still sees the start page for a moment before the saved language opens |
 
 ## 9. Hosting constraints
 

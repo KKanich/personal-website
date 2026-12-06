@@ -8,7 +8,7 @@ The site is static: plain HTML, CSS and JavaScript with no runtime dependencies,
 
 ## Status
 
-Five pages in Kazakh, Russian and English, a start page that picks the language, an error page, a
+Five pages in Kazakh, Russian and English, a start page that offers the three languages, an error page, a
 contact form that opens the mail program, the rating history drawn as a score that can be played, and
 Clair de Lune while browsing once the visitor switches sound on. The tag `v0.1-first-output` marks the
 first version without sound. Not uploaded yet; this file is updated as each part lands.

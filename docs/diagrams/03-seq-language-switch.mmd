@@ -18,16 +18,17 @@ sequenceDiagram
   V->>P: opens /
   P->>H: GET /
   H-->>P: start page with three plain language links
-  alt scripts are on
+  alt scripts are on and a language was chosen before
     P->>L: run on the start page
     L->>S: getItem("lang")
     S-->>L: "kk"
-    Note over L: pickLanguage(saved, browser languages) returns "kk"
+    Note over L: pickLanguage(saved) returns "kk"
     L->>P: location.replace("/kk/index.html")
     P->>H: GET /kk/index.html
     H-->>P: Home page in Kazakh
-  else scripts are off
-    V->>P: follows one of the three links
+  else first visit, or scripts are off
+    Note over P: nothing is chosen for the visitor
+    V->>P: presses one of the three links
     P->>H: GET /kk/index.html
     H-->>P: Home page in the chosen language
   end
