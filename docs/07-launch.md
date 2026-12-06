@@ -59,6 +59,14 @@ browser, ten addresses read fresh from the server:
 | The server sends my security header | Passed | Content-Security-Policy arrives with the start page |
 | The photo is there and light | Passed | `/assets/img/kanat.jpg`: status 200, 199 KiB |
 
+**A short run of the browser tests against the public address**, 23:20 to 23:21, one at a time, in
+Edge at 1280×720: the 17 tests for AC-01 to AC-05 and AC-24. 16 passed: first screen, navigation,
+language switching, the remembered language and the start page that waits, in all three languages.
+The test for AC-24 failed on one point: the first answer to an unknown address had status 200, not 404. By hand at 23:22, in a browser that had already passed the host's check, the same address
+answered with status 404 and my error page in three languages. So the page is right. The likely cause is that
+a new browser meets the host's check before it meets my page; I did not confirm this. The other criteria were not run against
+the public address.
+
 ## 3. Hosting limitations observed
 
 | Limitation | Effect on the site |
@@ -71,7 +79,8 @@ browser, ten addresses read fresh from the server:
 
 Open at the time of submission:
 
-- A complete run of the browser tests against the public address, one at a time.
+- A complete run of the browser tests against the public address, one at a time. The short run
+  above covers six criteria.
 - Find out where the redirect of the folder addresses leads.
 - Screenshots of the public site on laptop and phone. The screenshots in
   [screenshots/](screenshots/) show the first version on my laptop.
