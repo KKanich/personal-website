@@ -61,6 +61,8 @@ Status per language: `–` not written, `draft` written and awaiting my review, 
 | Courses, certificate name, project descriptions | Public | B7, B8 |
 | Plans | Public | B11 |
 | University email address | Public | Chosen as the contact address in A6. A study address, not a personal one |
+| The part of that address before the @ | Public | It reaches the visitor's mail program and is carried in the Contact page. Looked at again after the agent review (finding 6) and kept |
+| Name of the subdomain in the site address, `24b032134` | Public | The address the site is hosted under. Looked at again after the agent review (finding 6) and kept |
 | GitHub profile | Public | B12 |
 | Photo | Omitted for now | Becomes public only if I add one |
 | Personal email, phone number, messenger accounts | Private | Not published |
