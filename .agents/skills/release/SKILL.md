@@ -20,7 +20,9 @@ stores hosting credentials and never logs in to the hosting panel or FTP.
    - no source maps, test files, `.md` files, `node_modules` or dotfiles other than `.htaccess`;
    - no placeholder text and no personal data outside what `docs/02-content-privacy.md` marks public.
 5. **Ask the owner for approval to tag.** After a yes: tag the commit (`vX.Y.Z`) and record the
-   tag and commit id in `docs/07-launch.md`.
+   tag and commit id in `docs/07-launch.md`. Then ask for approval to push: the release commit and
+   its tag must be on the remote before the hand-over, because the remote is the backup (NFR-10).
+   Check with `git status -sb` that the branch is not ahead of the remote.
 6. **Hand over.** Tell the owner exactly which folder to upload (the contents of `dist/` into
    `htdocs/`) and stop.
 
