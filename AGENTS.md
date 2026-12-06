@@ -5,14 +5,14 @@ This file is the single source of truth. `CLAUDE.md` only imports it. Do not cop
 
 ## Project
 
-"Rating Sonata" is the personal website of one KBTU student, built for TSIS #01 (Software Engineering).
+"Kanich Website" is the personal website of one KBTU student, built for TSIS #01 (Software Engineering).
 It is a static site in three languages (Kazakh `kk`, Russian `ru`, English `en`), hosted on InfinityFree
 over HTTPS. Its signature feature draws the owner's contest rating history as a chart and plays it as a
 piano melody.
 
 The owner must be able to explain every line at a demonstration. Prefer small, plain code over clever code.
 
-**In scope:** static pages, language switching, a client-side contact form, Rating Sonata, tests, docs.
+**In scope:** static pages, language switching, a client-side contact form, the rating melody, sound while browsing, tests, docs.
 **Out of scope:** server code, databases, authentication, analytics, cookies, any third-party request at runtime.
 
 ## Repository map

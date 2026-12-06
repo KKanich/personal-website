@@ -1,7 +1,7 @@
 {
   "site": {
     "langName": "Русский",
-    "name": "Rating Sonata",
+    "name": "Kanich Website",
     "skip": "Перейти к содержанию",
     "mainNav": "Основная навигация",
     "languages": "Язык",
@@ -22,7 +22,7 @@
   },
   "notFound": {
     "code": "404",
-    "title": "Страница не найдена — Rating Sonata",
+    "title": "Страница не найдена — Kanich Website",
     "heading": "Страница не найдена",
     "text": "Такого адреса на сайте нет.",
     "home": "На главную"

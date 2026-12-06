@@ -1,7 +1,7 @@
 {
   "site": {
     "langName": "Қазақша",
-    "name": "Rating Sonata",
+    "name": "Kanich Website",
     "skip": "Мазмұнға өту",
     "mainNav": "Негізгі мәзір",
     "languages": "Тіл",
@@ -22,7 +22,7 @@
   },
   "notFound": {
     "code": "404",
-    "title": "Бет табылмады — Rating Sonata",
+    "title": "Бет табылмады — Kanich Website",
     "heading": "Бет табылмады",
     "text": "Сайтта мұндай мекенжай жоқ.",
     "home": "Басты бетке өту"

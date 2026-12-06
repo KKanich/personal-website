@@ -28,7 +28,7 @@ const markdownIn = (folder) =>
 const BOOKS = [
   {
     output: 'deliverables/01_Report.docx',
-    title: 'Rating Sonata',
+    title: 'Kanich Website',
     subtitle: 'A personal website in Kazakh, Russian and English. Report for TSIS #01, Software Engineering',
     chapters: [
       'docs/01-requirements.md',
@@ -45,7 +45,7 @@ const BOOKS = [
   },
   {
     output: 'deliverables/03_AI_Evidence.docx',
-    title: 'Rating Sonata',
+    title: 'Kanich Website',
     subtitle: 'Evidence of work with the AI assistant. TSIS #01, Software Engineering',
     chapters: markdownIn('docs/ai-evidence'),
   },

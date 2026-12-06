@@ -20,7 +20,7 @@ for (const lang of site.languages) texts[lang] = await readJson(path.join(conten
 
 let out;
 before(async () => {
-  out = await mkdtemp(path.join(os.tmpdir(), 'rating-sonata-'));
+  out = await mkdtemp(path.join(os.tmpdir(), 'kanich-website-'));
   await build({ contentDir, srcDir, outDir: out });
 });
 after(async () => {
@@ -291,8 +291,8 @@ test('AC-14 the address is not written in the page as plain text', async () => {
 });
 
 test('AC-20 changing a text in a content file changes the page', async () => {
-  const content = await mkdtemp(path.join(os.tmpdir(), 'rating-sonata-content-'));
-  const output = await mkdtemp(path.join(os.tmpdir(), 'rating-sonata-out-'));
+  const content = await mkdtemp(path.join(os.tmpdir(), 'kanich-website-content-'));
+  const output = await mkdtemp(path.join(os.tmpdir(), 'kanich-website-out-'));
   try {
     await cp(contentDir, content, { recursive: true });
     const en = await readJson(path.join(content, 'en.json'));
@@ -308,8 +308,8 @@ test('AC-20 changing a text in a content file changes the page', async () => {
 });
 
 test('AC-20 the build stops when a text is missing in one language', async () => {
-  const content = await mkdtemp(path.join(os.tmpdir(), 'rating-sonata-content-'));
-  const output = await mkdtemp(path.join(os.tmpdir(), 'rating-sonata-out-'));
+  const content = await mkdtemp(path.join(os.tmpdir(), 'kanich-website-content-'));
+  const output = await mkdtemp(path.join(os.tmpdir(), 'kanich-website-out-'));
   try {
     await cp(contentDir, content, { recursive: true });
     const ru = await readJson(path.join(content, 'ru.json'));

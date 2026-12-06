@@ -1,6 +1,6 @@
 # Requirements baseline and Agile plan
 
-Project: **Rating Sonata**, my personal website for TSIS #01 (Software Engineering, KBTU).
+Project: **Kanich Website**, my personal website for TSIS #01 (Software Engineering, KBTU).
 The answers in [00-owner-brief.md](00-owner-brief.md) are the source of this document; the "Source"
 columns point to the brief answer (A1…, B1…) or to the assignment brief.
 

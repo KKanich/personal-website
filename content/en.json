@@ -1,7 +1,7 @@
 {
   "site": {
     "langName": "English",
-    "name": "Rating Sonata",
+    "name": "Kanich Website",
     "skip": "Skip to content",
     "mainNav": "Main navigation",
     "languages": "Language",
@@ -22,7 +22,7 @@
   },
   "notFound": {
     "code": "404",
-    "title": "Page not found — Rating Sonata",
+    "title": "Page not found — Kanich Website",
     "heading": "Page not found",
     "text": "This address does not exist on the site.",
     "home": "Go to the home page"

@@ -1,4 +1,4 @@
-# Rating Sonata
+# Kanich Website
 
 A personal website in Kazakh, Russian and English, built for TSIS #01 of the Software Engineering
 course at KBTU. Its signature feature turns a competitive-programming rating history into a chart

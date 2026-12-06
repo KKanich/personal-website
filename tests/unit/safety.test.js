@@ -16,7 +16,7 @@ const unfinished = `${'lorem'} ${'ipsum'} dolor`;
 const keyBlock = `-----BEGIN ${'PRIVATE'} KEY-----`;
 
 async function withFiles(files, check) {
-  const folder = await mkdtemp(path.join(os.tmpdir(), 'rating-sonata-scan-'));
+  const folder = await mkdtemp(path.join(os.tmpdir(), 'kanich-website-scan-'));
   try {
     for (const [name, text] of Object.entries(files)) {
       await mkdir(path.dirname(path.join(folder, name)), { recursive: true });
@@ -103,7 +103,7 @@ test('AC-23 the repository is clean', async () => {
 });
 
 test('AC-23 the built site is clean', async () => {
-  const out = await mkdtemp(path.join(os.tmpdir(), 'rating-sonata-site-'));
+  const out = await mkdtemp(path.join(os.tmpdir(), 'kanich-website-site-'));
   try {
     await build({ contentDir: path.join(root, 'content'), srcDir: path.join(root, 'src'), outDir: out });
     assert.deepEqual(await scan(out, { everythingIsSite: true }), []);
