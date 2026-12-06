@@ -101,7 +101,7 @@ attributes, and the SVG chart is coloured through the stylesheet.
 - The language selector is three ordinary links to the same file name in the other folders. A script
   only adds one thing: it saves the chosen language when a link is pressed.
 - The start page `/` runs `pickLanguage`: the saved choice wins; otherwise the first of the browser's
-  languages that the site has; otherwise English. Then it replaces itself with that language's home
+  languages that the site has; otherwise Kazakh. Then it replaces itself with that language's home
   page, so the Back button does not return to the start page.
 - With scripts off, the start page stays visible and shows the three links.
 

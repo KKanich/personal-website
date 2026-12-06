@@ -45,7 +45,7 @@ test('AC-04 the site opens in the language chosen before', async ({ page }) => {
   await expect(page).toHaveURL(/\/kk\/index\.html/);
 });
 
-for (const [locale, expected] of [['kk-KZ', 'kk'], ['ru-RU', 'ru'], ['de-DE', 'en']]) {
+for (const [locale, expected] of [['kk-KZ', 'kk'], ['ru-RU', 'ru'], ['en-GB', 'en'], ['de-DE', 'kk']]) {
   test.describe(`browser language ${locale}`, () => {
     test.use({ locale });
     test(`AC-05 without a saved choice the site opens in ${expected}`, async ({ page }) => {

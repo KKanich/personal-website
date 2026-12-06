@@ -10,7 +10,7 @@ for (const link of document.querySelectorAll('a[data-lang]')) {
   link.addEventListener('click', () => rememberLanguage(link.dataset.lang));
 }
 
-// 2. Start page: open the saved language, or the browser's language, or English.
+// 2. Start page: open the saved language, or the browser's language, or Kazakh.
 //    replace() keeps the start page out of the Back button's history.
 if (document.documentElement.hasAttribute('data-start')) {
   location.replace(`/${pickLanguage(savedLanguage(), navigator.languages)}/index.html`);

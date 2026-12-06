@@ -43,8 +43,8 @@ interests** behind them, not only a list of results (A3).
 **Constraints**
 
 - Hosting on InfinityFree with a free subdomain, served over HTTPS. Nothing is purchased.
-- Kazakh, Russian and English are all complete; English opens when the browser language is none of
-  the three, because it is the international standard (A4).
+- Kazakh, Russian and English are all complete; Kazakh opens when the browser language is none of
+  the three. My brief (A4) had said English; I changed this on 6 December 2026, after the first upload.
 - Only truthful information that I am comfortable publishing. No phone number, home address, grades,
   documents or private identifiers. Other people are not named without their permission.
 - Individual work, finished and submitted by 6 December 2026, 23:59.
@@ -69,7 +69,7 @@ an unsuccessful deployment, is handled by uploading a first version in iteration
 |---|---|---|
 | FR-01 | The home page shows my name, a short introduction and a clearly visible language selector. | A2, A3, assignment |
 | FR-02 | Every page exists in Kazakh, Russian and English with complete content, navigation labels, buttons, validation messages and page metadata. | assignment |
-| FR-03 | From any page the visitor can switch to the same page in another language. The choice is remembered. Without a saved choice the browser language decides, and English is the fallback. | A4, assignment |
+| FR-03 | From any page the visitor can switch to the same page in another language. The choice is remembered. Without a saved choice the browser language decides, and Kazakh is the fallback. | A4, assignment |
 | FR-04 | The Education page presents KBTU (school, major, year, expected graduation), my previous schools, and completed subjects with one line on what I took from each. | B2, B3, B8 |
 | FR-05 | The Achievements page presents my ICPC and olympiad results, my work as a problem author, piano, and extracurricular activities. | B4, B6, B9 |
 | FR-06 | The Achievements page shows my Codeforces rating history as a chart, with the same information available as text. | B5 |
@@ -108,7 +108,7 @@ As a **visitor who reads Kazakh, Russian or English**, I want the whole site in 
 
 - **AC-03** Given I am on any page, when I choose another language, then the same page opens in that language.
 - **AC-04** Given I chose a language before, when I open the site address again, then the site opens in that language.
-- **AC-05** Given I have no saved choice, when I open the site address, then the site opens in my browser's language if it is Kazakh or Russian, and in English otherwise.
+- **AC-05** Given I have no saved choice, when I open the site address, then the site opens in my browser's language if it is Kazakh, Russian or English, and in Kazakh otherwise.
 - **AC-06** Given any page, when I inspect it, then the declared page language, the title and the description match the page language, the encoding is UTF-8, and no text is missing, empty or left in another language.
 
 ### US-03 — Checking the content

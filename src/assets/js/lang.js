@@ -4,7 +4,7 @@ export const LANGUAGES = ['kk', 'ru', 'en'];
 export const FALLBACK = 'kk';
 
 // Decides which language to open: a saved choice first, then the first browser language
-// the site has, then English.
+// the site has, then Kazakh.
 export function pickLanguage(saved, browserLanguages) {
   if (LANGUAGES.includes(saved)) return saved;
   for (const tag of browserLanguages ?? []) {

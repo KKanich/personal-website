@@ -24,11 +24,11 @@ test('AC-05 the first browser language that the site has is used', () => {
   assert.equal(pickLanguage(null, ['en-US', 'ru']), 'en');
 });
 
-test('AC-05 any other browser language opens English', () => {
-  assert.equal(pickLanguage(null, ['de-DE', 'fr']), 'en');
-  assert.equal(pickLanguage(null, []), 'en');
-  assert.equal(pickLanguage(null, undefined), 'en');
-  assert.equal(pickLanguage(undefined, null), 'en');
+test('AC-05 any other browser language opens Kazakh', () => {
+  assert.equal(pickLanguage(null, ['de-DE', 'fr']), 'kk');
+  assert.equal(pickLanguage(null, []), 'kk');
+  assert.equal(pickLanguage(null, undefined), 'kk');
+  assert.equal(pickLanguage(undefined, null), 'kk');
 });
 
 test('AC-03 the script and the site data list the same languages', async () => {
