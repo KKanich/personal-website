@@ -9,9 +9,10 @@
   },
   "scripts": {
     "test": "node --test",
-    "diagrams": "node tools/docs/render-diagrams.js",
+    "build": "node tools/build.js",
     "serve": "node tools/serve.js",
-    "rating": "node tools/fetch-rating.js Kanich"
+    "rating": "node tools/fetch-rating.js Kanich",
+    "diagrams": "node tools/docs/render-diagrams.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

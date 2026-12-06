@@ -1,0 +1,47 @@
+// Connects the small scripts to the page. Each part runs only where its elements exist.
+
+import { pickLanguage, rememberLanguage, savedLanguage } from './lang.js';
+import { validateContact, buildMailto } from './form.js';
+
+// 1. Remember the language when a language link is used. The link itself is not blocked.
+for (const link of document.querySelectorAll('a[data-lang]')) {
+  link.addEventListener('click', () => rememberLanguage(link.dataset.lang));
+}
+
+// 2. Start page: open the saved language, or the browser's language, or English.
+//    replace() keeps the start page out of the Back button's history.
+if (document.documentElement.hasAttribute('data-start')) {
+  location.replace(`/${pickLanguage(savedLanguage(), navigator.languages)}/index.html`);
+}
+
+// 3. Contact form: check the input, show messages at the fields, then open the mail program.
+const form = document.querySelector('form[data-contact]');
+if (form) {
+  const messages = JSON.parse(form.dataset.messages);
+  form.hidden = false;
+  document.querySelector('[data-no-script]').hidden = true;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault(); // nothing is ever sent to the site
+    const fields = {
+      name: form.elements.name.value,
+      email: form.elements.email.value,
+      message: form.elements.message.value,
+    };
+    const errors = validateContact(fields);
+
+    // Last field first, so that the keyboard focus ends on the first wrong field.
+    for (const name of ['message', 'email', 'name']) {
+      const input = form.elements[name];
+      const error = errors[name];
+      form.querySelector(`[data-error-for="${name}"]`).textContent = error ? messages[error] : '';
+      input.setAttribute('aria-invalid', error ? 'true' : 'false');
+      if (error) input.focus();
+    }
+
+    if (Object.keys(errors).length === 0) {
+      const address = `${form.dataset.user}@${form.dataset.domain}`;
+      location.href = buildMailto(address, fields, form.dataset.subject);
+    }
+  });
+}

@@ -1,0 +1,25 @@
+# Server settings for the site root on InfinityFree (Apache).
+
+# Always use HTTPS.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Never show the list of files in a folder.
+Options -Indexes
+
+# Unknown addresses get the site's own error page.
+ErrorDocument 404 /404.html
+
+# All text files are UTF-8.
+AddDefaultCharset UTF-8
+
+# Security headers. The same policy is also written inside every page,
+# in case the host does not allow custom headers.
+<IfModule mod_headers.c>
+  Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "no-referrer"
+  Header set Permissions-Policy "camera=(), geolocation=(), microphone=()"
+</IfModule>
