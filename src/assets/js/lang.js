@@ -1,7 +1,7 @@
 // Language choice. pickLanguage does not touch the page, so it is tested without a browser.
 
 export const LANGUAGES = ['kk', 'ru', 'en'];
-export const FALLBACK = 'en';
+export const FALLBACK = 'kk';
 
 // Decides which language to open: a saved choice first, then the first browser language
 // the site has, then English.

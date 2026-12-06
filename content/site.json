@@ -1,7 +1,7 @@
 {
   "baseUrl": "https://24b032134.42web.io",
   "languages": ["kk", "ru", "en"],
-  "fallbackLanguage": "en",
+  "fallbackLanguage": "kk",
   "pages": ["index", "education", "achievements", "projects", "contact"],
   "github": "https://github.com/KKanich",
   "emailUser": "ka_kairat",
