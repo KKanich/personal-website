@@ -134,22 +134,26 @@ The rating melody and the browsing notes use the same module.
 ![Rating player states](diagrams/08-state-rating-player.png)
 
 **Sound while browsing.** `content/melody.json` holds bars 1–8 of Clair de Lune as 46 steps; each step
-lists the notes that begin together. With sound switched on, each press and each scroll point plays the
-next step. The build copies the file to `assets/data/`, and the browser fetches it only after the
+lists the notes that begin together. With sound switched on, each press and each set point reached by
+scrolling plays the next step. The build copies the file to `assets/data/`, and the browser fetches it only after the
 visitor switches sound on.
 
 - A press is a click on any button or fold-out line. Switching sound on is itself the first press.
   The Play button of the rating melody is left out, because it starts its own music.
-- Scroll points are the headings, staff rules, table rows, list items and fact rows of a page. Each
-  counts once per visit of the page. Points that are on screen when a page opens make no sound.
+- A set point lies every 120 px down the page (`STEP_PX` in `scroll-points.js`), wherever the
+  headings and tables of that page are. Each counts once per visit of the page, also when I scroll
+  back up and down again, and a jump over several points plays one step. The count starts where the
+  page opens, so nothing sounds by itself. In the first version the set points were elements of the
+  page (headings, table rows, list items); a table then played a note for every row and a long
+  paragraph none.
 - While the rating melody plays, the browsing melody waits and keeps its place.
 - Switching sound off silences everything at once, the rating melody included.
 
 ![Browsing sound states](diagrams/07-state-browse-sound.png)
 
 Browsers allow a page to make sound only after the visitor has pressed something on it. Some browsers
-carry this permission over to the next page of the same site and some do not, so after a page change a
-scroll point may stay silent until the first press. I test this in each browser and record the result
+carry this permission over to the next page of the same site and some do not, so after a page change
+scrolling may stay silent until the first press. I test this in each browser and record the result
 in the testing document.
 
 ## 8. Design decisions
@@ -161,6 +165,7 @@ in the testing document.
 | D-03 | The rating history is a saved snapshot | Asking the Codeforces API from the visitor's browser | No request to another domain (NFR-04); the chart is in the HTML and works without scripts and when Codeforces is down | The chart is only as fresh as my last snapshot; updating means a new build and upload |
 | D-04 | Sound is synthesised in the browser | Recorded piano samples or an audio file | Nothing to download (NFR-06); no recording whose rights I would need; notes can be played one step at a time (FR-08) | It sounds like a simple synthesiser, not like a real piano |
 | D-05 | The chart is SVG written by my own build code | A chart library | No dependency; a short function I can explain; a text alternative comes with it (AC-16) | No zooming or tooltips |
+| D-06 | While scrolling, a group of notes plays for every 120 px scrolled down | Elements of the page as set points: headings, table rows and list items (the first version) | The same amount of scrolling gives the same amount of music on every page; the distance is one number I can tune; the counting is a small function with unit tests (AC-19) | A note no longer falls exactly on a heading or a table row |
 
 ## 9. Hosting constraints
 

@@ -119,7 +119,7 @@ test('AC-19 on a page opened with sound already on, scrolling before the first p
 
   // The first press is heard, and what is heard is the melody from its first step, in order:
   // nothing was skipped while the page was silent and nothing had piled up. (Opening the table
-  // brings new scroll points into view, so more than one step may follow.)
+  // makes the page longer, but adds no sound of its own beyond that one press.)
   await page.locator('#rating summary').click();
   await expect.poll(async () => (await soundOf(page)).length).toBeGreaterThan(0);
   await page.waitForTimeout(300);
@@ -149,7 +149,7 @@ test('AC-19 while the rating melody plays, the browsing melody waits', async ({ 
   await soundSwitch(page).click();
   await expect.poll(() => stepsHeard(page)).toBe(1);
 
-  // Bring the Play button on screen first: scrolling to it passes scroll points, which sound.
+  // Bring the Play button on screen first: scrolling to it passes set points, which sound.
   const play = page.locator('#rating button[data-play]');
   await play.scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
@@ -157,7 +157,7 @@ test('AC-19 while the rating melody plays, the browsing melody waits', async ({ 
   const notesBefore = (await soundOf(page)).length;
 
   await play.click(); // starts the rating melody; this press plays no browsing notes
-  await scrollToBottom(page); // scroll points pass while the rating plays
+  await scrollToBottom(page); // set points pass while the rating plays
   await play.click(); // Stop
   const afterRating = (await soundOf(page)).length;
   expect(afterRating).toBeGreaterThan(notesBefore + 2);

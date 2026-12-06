@@ -3,7 +3,7 @@ stateDiagram-v2
   [*] --> Off : first visit
   Off --> On : visitor switches sound on / play the next note group
   On --> Off : visitor switches sound off / silence at once
-  On --> On : button pressed or scroll point passed / play the next note group
+  On --> On : button pressed or new set point reached by scrolling / play the next note group
 
   note right of On
     The choice is saved and read again on the next page.

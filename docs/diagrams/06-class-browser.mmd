@@ -20,6 +20,12 @@ classDiagram
     <<module>>
     +setUpSound(button)
   }
+  class ScrollPoints["assets/js/scroll-points.js"] {
+    <<module>>
+    +STEP_PX
+    +pointAt(scrollY) number
+    +scrollTracker(startY) function
+  }
   class Lang["assets/js/lang.js"] {
     <<module>>
     +LANGUAGES
@@ -56,6 +62,7 @@ classDiagram
   Main ..> Player : pages with the chart
   Main ..> Browse : every page
   Main ..> Lang : every page
+  Browse ..> ScrollPoints : set points while scrolling
   Player ..> Mapping : ratings to notes
   Player ..> Audio : plays notes
   Browse ..> Player : waits while it plays
